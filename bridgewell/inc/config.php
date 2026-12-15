@@ -1,0 +1,126 @@
+<?php
+/**
+ * Central business details and content lists.
+ * Change contact details in Appearance > Customize > Business details.
+ *
+ * @package Bridgewell
+ */
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+/**
+ * The six services. Slugs match the service page URLs.
+ *
+ * @return array[]
+ */
+function bw_services() {
+	return array(
+		array(
+			'slug'  => 'website-development',
+			'title' => 'Custom Website Development',
+			'desc'  => 'Fast, mobile-friendly websites built from scratch, not squeezed into a template.',
+			'icon'  => 'code',
+		),
+		array(
+			'slug'  => 'ui-ux-design',
+			'title' => 'UI/UX and Web Design',
+			'desc'  => 'Clear, good-looking designs that make it easy for visitors to say yes.',
+			'icon'  => 'layout',
+		),
+		array(
+			'slug'  => 'business-portfolio',
+			'title' => 'Business Portfolio and Link-in-Bio Pages',
+			'desc'  => 'One neat page that holds your links, your work and your contact details.',
+			'icon'  => 'card',
+		),
+		array(
+			'slug'  => 'seo',
+			'title' => 'SEO',
+			'desc'  => 'Get found on Google by the people who are already looking for you.',
+			'icon'  => 'search',
+		),
+		array(
+			'slug'  => 'social-media-marketing',
+			'title' => 'Social Media Marketing',
+			'desc'  => 'Steady posting and campaigns that sound like you, written for real people.',
+			'icon'  => 'megaphone',
+		),
+		array(
+			'slug'  => 'branding-design',
+			'title' => 'Branding and Graphic Design',
+			'desc'  => 'Logos, colours and social graphics that make you look like one brand.',
+			'icon'  => 'pencil',
+		),
+	);
+}
+
+/**
+ * Contact details, editable in the Customizer.
+ *
+ * @return array
+ */
+function bw_contact() {
+	$whatsapp_display = get_theme_mod( 'bw_whatsapp', '+880 1410 408542' );
+	$whatsapp_digits  = preg_replace( '/\D+/', '', $whatsapp_display );
+	$email            = sanitize_email( get_theme_mod( 'bw_email', 'hello@bridgewelldigital.com' ) );
+
+	return array(
+		'email'            => $email,
+		'whatsapp_display' => $whatsapp_display,
+		'whatsapp_url'     => 'https://wa.me/' . $whatsapp_digits . '?text=' . rawurlencode( "Hi Bridgewell Digital, I'd like to talk about a project." ),
+		'location'         => 'Dhaka, Bangladesh',
+	);
+}
+
+/**
+ * Default About text. Used on the homepage until the text is changed in
+ * Appearance > Customize > Business details.
+ *
+ * @return string
+ */
+function bw_default_about_text() {
+	return "Bridgewell Digital started with a simple belief: a good website should feel like a handshake, not a hurdle. We are a small Dhaka studio that builds websites, brands and online growth for businesses around the world. You will always talk to the people doing the work, get honest advice in plain English, and see a clear plan and price before we start. We only call a project finished when you are proud to put your name on it.";
+}
+
+function bw_founder() {
+	return array(
+		'name'  => 'Shanur Alam Shifat',
+		'title' => 'Founder',
+	);
+}
+
+/**
+ * Link to one of the site's pages by path, e.g. bw_url( 'about' ).
+ *
+ * @param string $path Page path without slashes.
+ * @return string
+ */
+function bw_url( $path = '' ) {
+	return home_url( '/' . trim( $path, '/' ) . ( '' === trim( $path, '/' ) ? '' : '/' ) );
+}
+
+/**
+ * Social links shown in the footer. WhatsApp always shows; the others
+ * appear only once a URL is entered in Customizer > Business details.
+ */
+function bw_social_links() {
+	$bw    = bw_contact();
+	$links = array(
+		'whatsapp' => array( 'label' => 'WhatsApp', 'url' => $bw['whatsapp_url'] ),
+	);
+	$nets  = array(
+		'facebook'  => 'Facebook',
+		'instagram' => 'Instagram',
+		'linkedin'  => 'LinkedIn',
+		'x'         => 'X',
+	);
+	foreach ( $nets as $key => $label ) {
+		$url = get_theme_mod( 'bw_social_' . $key, '' );
+		if ( $url ) {
+			$links[ $key ] = array( 'label' => $label, 'url' => $url );
+		}
+	}
+	return $links;
+}

@@ -1,0 +1,70 @@
+/* Bridgewell: mobile menu. No dependencies. */
+(function () {
+	'use strict';
+
+	var header = document.querySelector('.site-header');
+	var toggle = document.querySelector('.nav-toggle');
+	if (!header || !toggle) {
+		return;
+	}
+
+	function setOpen(open) {
+		header.classList.toggle('is-open', open);
+		toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+	}
+
+	toggle.addEventListener('click', function () {
+		setOpen(!header.classList.contains('is-open'));
+	});
+
+	document.addEventListener('keydown', function (event) {
+		if (event.key === 'Escape' && header.classList.contains('is-open')) {
+			setOpen(false);
+			toggle.focus();
+		}
+	});
+
+	var links = header.querySelectorAll('.site-nav a');
+	for (var i = 0; i < links.length; i++) {
+		links[i].addEventListener('click', function () {
+			setOpen(false);
+		});
+	}
+
+	var desktop = window.matchMedia('(min-width: 961px)');
+	var onChange = function (event) {
+		if (event.matches) {
+			setOpen(false);
+		}
+	};
+	if (desktop.addEventListener) {
+		desktop.addEventListener('change', onChange);
+	}
+})();
+
+/* Loading screen: hide once the page has loaded (shown for at least ~1.4s, never longer than 3.5s). */
+(function () {
+	var root = document.documentElement;
+	if (!root.classList.contains('bw-loading')) { return; }
+	var done = false;
+	function finish() {
+		if (done) { return; }
+		done = true;
+		root.classList.add('bw-loaded');
+		try { sessionStorage.setItem('bwSeen', '1'); } catch (e) {}
+		setTimeout(function () { root.classList.remove('bw-loading', 'bw-loaded'); }, 500);
+	}
+	var start = window.bwLoadStart || Date.now();
+	function onLoad() { setTimeout(finish, Math.max(0, 1400 - (Date.now() - start))); }
+	if (document.readyState === 'complete') { onLoad(); } else { window.addEventListener('load', onLoad); }
+	setTimeout(finish, 3500);
+})();
+
+/* Hero video: respect "reduce motion" by showing the still poster instead. */
+(function () {
+	var v = document.querySelector('.hero__video');
+	if (v && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+		v.removeAttribute('autoplay');
+		v.pause();
+	}
+})();
