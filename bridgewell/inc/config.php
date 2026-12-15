@@ -117,10 +117,19 @@ function bw_social_links() {
 		'x'         => 'X',
 	);
 	foreach ( $nets as $key => $label ) {
-		$url = get_theme_mod( 'bw_social_' . $key, '' );
+		$url = get_theme_mod( 'bw_social_' . $key, bw_default_social( $key ) );
 		if ( $url ) {
 			$links[ $key ] = array( 'label' => $label, 'url' => $url );
 		}
 	}
 	return $links;
+}
+
+function bw_default_social( $key ) {
+	$defaults = array(
+		'facebook'  => 'https://www.facebook.com/bridgewell.digital',
+		'instagram' => 'https://www.instagram.com/bridgewell_digital/',
+		'x'         => 'https://x.com/Bridgewelldigi',
+	);
+	return isset( $defaults[ $key ] ) ? $defaults[ $key ] : '';
 }

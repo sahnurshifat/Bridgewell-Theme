@@ -57,7 +57,7 @@ add_action(
 			$wp_customize->add_setting(
 				'bw_social_' . $net,
 				array(
-					'default'           => '',
+					'default'           => bw_default_social( $net ),
 					'sanitize_callback' => 'esc_url_raw',
 				)
 			);
