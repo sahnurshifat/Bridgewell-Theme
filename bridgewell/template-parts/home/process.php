@@ -19,7 +19,6 @@ $steps = array(
 <section class="section section--dark" id="process">
 	<div class="container">
 		<div class="section__head">
-			<p class="eyebrow eyebrow--light">How we work</p>
 			<h2>Simple, clear, and no surprises.</h2>
 		</div>
 

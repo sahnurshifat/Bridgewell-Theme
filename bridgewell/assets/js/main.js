@@ -68,3 +68,30 @@
 		v.pause();
 	}
 })();
+
+/* Services accordion: one panel open at a time. */
+(function () {
+	var acc = document.querySelector('[data-acc]');
+	if (!acc) { return; }
+	var items = acc.querySelectorAll('.acc__item');
+	function open(item) {
+		items.forEach(function (i) {
+			var on = i === item;
+			i.classList.toggle('is-open', on);
+			i.querySelector('.acc__btn').setAttribute('aria-expanded', on ? 'true' : 'false');
+		});
+	}
+	items.forEach(function (item) {
+		item.querySelector('.acc__btn').addEventListener('click', function () { open(item); });
+	});
+})();
+
+/* Tools carousel: duplicate the list so the loop is seamless. */
+(function () {
+	var t = document.querySelector('.tools__track');
+	if (t && t.children.length === 1) {
+		var c = t.firstElementChild.cloneNode(true);
+		c.setAttribute('aria-hidden', 'true');
+		t.appendChild(c);
+	}
+})();

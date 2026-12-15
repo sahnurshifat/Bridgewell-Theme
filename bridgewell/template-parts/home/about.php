@@ -37,7 +37,6 @@ $about_photo = (int) get_theme_mod( 'bw_about_photo', 0 );
 		</div>
 
 		<div class="about__copy">
-			<p class="eyebrow">About us</p>
 			<h2>A Dhaka studio that talks to you like a person.</h2>
 			<p><?php echo esc_html( $about_text ); ?></p>
 			<?php $founder = bw_founder(); ?>

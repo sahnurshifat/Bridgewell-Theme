@@ -11,7 +11,7 @@ Custom WordPress theme (no page builder, no jQuery) for bridgewelldigital.com. H
 - FAQ chatbot is pre-loaded Q&A (admin-editable), not live AI.
 
 ## Status
-- Theme v0.2.0 in `bridgewell/` (homepage only: hero video, services, process, about, CTA, header/footer, 404, blog index).
+- Theme v0.3.0 in `bridgewell/` (homepage only: hero video, services, process, about, CTA, header/footer, 404, blog index).
 - Staging: staging.bridgewelldigital.com (password protected, noindex).
 - Next: inner pages (services x6, About, Pricing, Portfolio, FAQ, Contact, Get a Quote, legal, Thank You), CPTs, forms + lead storage + SMTP, chatbot, SEO/security, QA, launch (target Tue 22 Dec 2026).
 
