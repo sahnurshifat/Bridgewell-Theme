@@ -95,3 +95,23 @@
 		t.appendChild(c);
 	}
 })();
+
+/* Portfolio: the active window comes to the front, the others stack behind it. */
+(function () {
+	var root = document.querySelector('[data-desk]');
+	if (!root) { return; }
+	var wins = root.querySelectorAll('.win'), notes = root.querySelectorAll('.note'), tabs = root.querySelectorAll('.pf__tab');
+	var n = wins.length;
+	function show(a) {
+		wins.forEach(function (w, i) {
+			var p = (i - a + n) % n;
+			w.style.setProperty('--p', p);
+			w.setAttribute('data-p', p);
+		});
+		notes.forEach(function (x, i) { x.classList.toggle('is-active', i === a); });
+		tabs.forEach(function (t, i) { t.classList.toggle('is-active', i === a); t.setAttribute('aria-pressed', i === a ? 'true' : 'false'); });
+	}
+	tabs.forEach(function (t, i) { t.addEventListener('click', function () { show(i); }); });
+	wins.forEach(function (w, i) { w.addEventListener('click', function () { show(i); }); });
+	show(0);
+})();
