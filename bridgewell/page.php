@@ -10,6 +10,20 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 get_header();
+
+$bw_slug = get_post_field( 'post_name', get_queried_object_id() );
+$svc     = bw_service_content( $bw_slug );
+$meta    = null;
+foreach ( bw_services() as $bw_s ) {
+	if ( $bw_s['slug'] === $bw_slug ) {
+		$meta = $bw_s;
+	}
+}
+if ( $svc && $meta ) {
+	get_template_part( 'template-parts/service' );
+	get_footer();
+	return;
+}
 ?>
 <?php while ( have_posts() ) : the_post(); ?>
 	<article <?php post_class( 'page-wrap' ); ?>>
