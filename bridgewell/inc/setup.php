@@ -72,7 +72,7 @@ add_action(
 
 		echo '<link rel="preload" href="' . esc_url( $fonts . 'montserrat-latin-wght-normal.woff2' ) . '" as="font" type="font/woff2" crossorigin>' . "\n";
 		echo '<link rel="preload" href="' . esc_url( $fonts . 'nunito-sans-latin-wght-normal.woff2' ) . '" as="font" type="font/woff2" crossorigin>' . "\n";
-		echo '<meta name="theme-color" content="#011140">' . "\n";
+		echo '<meta name="theme-color" content="#051336">' . "\n";
 
 		if ( ! has_site_icon() ) {
 			$img = BW_URI . '/assets/img/';

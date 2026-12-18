@@ -34,15 +34,17 @@ if ( ! $svc || ! $meta ) {
 					<a class="btn btn--text" href="<?php echo esc_url( bw_contact()['whatsapp_url'] ); ?>">Ask on WhatsApp</a>
 				</div>
 			</div>
-			<aside class="svc-price" aria-label="Starting price">
-				<span class="svc-price__icon"><?php echo bw_service_icon( $meta['slug'] ); // phpcs:ignore WordPress.Security.EscapeOutput ?></span>
-				<p class="svc-price__from">Starting from</p>
-				<p class="svc-price__num"><?php echo esc_html( $svc['price'] ); ?><small><?php echo esc_html( $svc['unit'] ); ?></small></p>
-				<p class="svc-price__note"><?php echo esc_html( $svc['price_note'] ); ?></p>
-				<p class="svc-price__pay">Prices are in US dollars. We accept Wise, Payoneer and PayPal.</p>
-			</aside>
+			<div class="svc-art" aria-hidden="false"><?php echo bw_service_art( $meta['slug'] ); // phpcs:ignore WordPress.Security.EscapeOutput ?></div>
 		</div>
 	</header>
+
+	<div class="svc-price">
+		<div class="container svc-price__row">
+			<span class="svc-price__icon"><?php echo bw_service_icon( $meta['slug'] ); // phpcs:ignore WordPress.Security.EscapeOutput ?></span>
+			<p class="svc-price__num"><span>Starting from</span> <?php echo esc_html( $svc['price'] ); ?><small><?php echo esc_html( $svc['unit'] ); ?></small></p>
+			<p class="svc-price__note"><?php echo esc_html( $svc['price_note'] ); ?> Prices are in US dollars. We accept Wise, Payoneer and PayPal.</p>
+		</div>
+	</div>
 
 	<section class="section">
 		<div class="container svc-split">
@@ -58,9 +60,9 @@ if ( ! $svc || ! $meta ) {
 	<section class="section section--tint">
 		<div class="container svc-split">
 			<h2>How it works</h2>
-			<ol class="flow">
+			<ol class="svc-steps">
 				<?php foreach ( $svc['steps'] as $i => $step ) : ?>
-					<li><span class="flow__n"><?php echo (int) ( $i + 1 ); ?></span><div><h3><?php echo esc_html( $step[0] ); ?></h3><p><?php echo esc_html( $step[1] ); ?></p></div></li>
+					<li><span class="svc-steps__n"><?php echo (int) ( $i + 1 ); ?></span><div><h3><?php echo esc_html( $step[0] ); ?></h3><p><?php echo esc_html( $step[1] ); ?></p></div></li>
 				<?php endforeach; ?>
 			</ol>
 		</div>
