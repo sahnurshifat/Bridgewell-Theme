@@ -1,19 +1,38 @@
-# Bridgewell Digital – project handoff
+# Bridgewell Digital: handoff for any Claude session
 
-Custom WordPress theme (no page builder, no jQuery) for bridgewelldigital.com. Hostinger Premium + Cloudflare, zero budget (free tools only).
+Read this file first. It is the single source of truth. Update the "Status" and "Next" sections at the end of every work session and push.
 
-## Decisions
-- International market, USD pricing ("starting from"). Founder: Shanur Alam Shifat. WhatsApp +880 1410 408542. Email hello@bridgewelldigital.com.
-- 6 services: Custom Website Development, UI/UX and Web Design, Business Portfolio and Link-in-Bio Pages, SEO, Social Media Marketing, Branding and Graphic Design.
-- Mood: Human, Crafted, Clear. Headline: "Websites that work as hard as you do."
-- No fake stats, no fake client logos or reviews. Social accounts, Trustpilot, GA4, Search Console only after launch.
-- Palette: navy #011140, blue #0542D3, cyan #00D2FF, marigold #FFB020. Fonts: Montserrat, Nunito Sans, Caveat.
-- FAQ chatbot is pre-loaded Q&A (admin-editable), not live AI.
+## Project
+Custom WordPress theme (hand-written PHP, no page builder, no jQuery) for bridgewelldigital.com. Hostinger Premium + Cloudflare. Zero budget: free tools only. Owner: Shanur Alam Shifat (Founder, Dhaka). He writes in Banglish (Bangla in Latin letters + English); reply the same way, keep answers short, save tokens.
 
-## Status
-- Theme v0.6.0 (brand palette #051336 / #1D5CFF / #00D2FF, animated per-service drawings in inc/service-art.php; Portfolio, 6 service pages via page.php + inc/service-content.php, Services overview, Pricing) in `bridgewell/` (homepage only: hero video, services, process, about, CTA, header/footer, 404, blog index).
-- Staging: staging.bridgewelldigital.com (password protected, noindex).
-- Next: inner pages (services x6, About, Pricing, Portfolio, FAQ, Contact, Get a Quote, legal, Thank You), CPTs, forms + lead storage + SMTP, chatbot, SEO/security, QA, launch (target Tue 22 Dec 2026).
+## Rules the owner set
+- No fake stats, fake client logos, fake reviews, or invented client names. All portfolio items are labelled "demo build".
+- Design must feel human and unique, not typical AI: no eyebrow labels above headings, no single highlighted word in headlines, no generic card grids, no numbered markers unless it is a real sequence.
+- Colours (official): Navy #051336, Royal Blue #1D5CFF, Electric Cyan #00D2FF, White. Fonts: Montserrat (headings), Nunito Sans (body), Caveat (handwriting accents). White background.
+- Services (6): website-development, ui-ux-design, business-portfolio, seo, social-media-marketing, branding-design. International market, prices in USD ("starting from"); payments via Wise/Payoneer/PayPal.
+- WhatsApp +880 1410 408542. Email hello@bridgewelldigital.com. Socials: instagram.com/bridgewell_digital, facebook.com/bridgewell.digital, x.com/Bridgewelldigi (X handle cannot change).
+- Chatbot will be a pre-loaded FAQ (admin-editable), not live AI.
+- Staging: staging.bridgewelldigital.com (password protected, noindex). Do not touch the live site until the owner says launch. Target launch: about 22 Dec 2026, but the owner accepts up to one month for quality.
 
-## Install
-Zip the `bridgewell` folder, then WP Admin > Appearance > Themes > Add New > Upload. Business details (email, WhatsApp, social URLs, About text and photo) are in Customizer > Business details.
+## How we work
+1. Owner uploads theme zip to staging (Appearance > Themes > Add New > Upload > Replace current).
+2. Owner sends screenshots (desktop + phone) and notes.
+3. Claude fixes, tests (render with Playwright at 1440, 768, 390 px; check no horizontal overflow), bumps version in `style.css` and `functions.php`, commits, pushes, and sends the zip.
+Never reuse a CSS class name without grepping first (a `.flow` clash broke the mobile layout once).
+
+## Code map (folder `bridgewell/`)
+- `inc/config.php` services, contact info, social links. `inc/service-content.php` copy and DRAFT prices for the 6 service pages. `inc/service-art.php` animated drawing per service. `inc/projects.php` portfolio demo builds. `inc/brand-icons.php` hand-made icons. `inc/customizer.php` Customizer > Business details (email, WhatsApp, social URLs, About text and photo).
+- `front-page.php` + `template-parts/home/*` homepage (hero video, accordion services, video-in-letters band, tools carousel, process, about, CTA).
+- `page.php` shows a service page when the page slug matches a service. `page-services.php`, `page-pricing.php`, `page-portfolio.php` by slug.
+- `assets/css/main.css` (single file), `assets/js/main.js` (menu, loader, accordion, carousel, portfolio stack).
+
+## Status (update me)
+Theme v0.6.0 on staging. Done: homepage, portfolio (6 demo builds), 6 service pages, Services overview, Pricing, 404, blog index, header/footer with socials, loader, favicon, branding.
+Pages the owner must create in WP (slug matters): services, pricing, portfolio, and the 6 service slugs with Parent page = Services.
+
+## Next (in this order unless the owner says otherwise)
+1. Get a Quote as a step-by-step flow (What do you need > budget > details), with lead storage as a custom post type, email via SMTP, and WhatsApp option. Contact page.
+2. About page (needs owner photo), FAQ page, legal pages (Privacy, Terms, Cookies), Thank You.
+3. Portfolio: mouse tilt and desktop+phone pair. Homepage motion with GSAP (self-hosted, homepage only). Live Dhaka time and availability line.
+4. Pre-loaded FAQ chatbot, SEO (Rank Math), security (Wordfence, Turnstile), speed, backups (UpdraftPlus), QA, launch. GA4 and Search Console only after launch.
+Open ideas from references: ThreeUI 3D hero (one only, lazy, off on mobile), objection-handling FAQ, real PageSpeed scores shown only if true.
