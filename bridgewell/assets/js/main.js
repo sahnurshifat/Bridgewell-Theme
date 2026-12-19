@@ -115,3 +115,50 @@
 	wins.forEach(function (w, i) { w.addEventListener('click', function () { show(i); }); });
 	show(0);
 })();
+
+/* Quote form: one question at a time. Without JavaScript every question shows on one page. */
+(function () {
+	var form = document.querySelector('[data-qform]');
+	if (!form) { return; }
+	var steps = Array.prototype.slice.call(form.querySelectorAll('[data-step]'));
+	var back = form.querySelector('[data-qback]'), next = form.querySelector('[data-qnext]'), send = form.querySelector('[data-qsend]');
+	var bar = form.querySelector('[data-qbar]'), count = form.querySelector('[data-qcount]');
+	var i = 0;
+	form.classList.add('is-stepped');
+	function valid(step) {
+		var ok = true;
+		step.querySelectorAll('input, textarea, select').forEach(function (f) {
+			if (ok && !f.checkValidity()) { f.reportValidity(); ok = false; }
+		});
+		return ok;
+	}
+	function show(n, focus) {
+		i = n;
+		steps.forEach(function (s, k) { s.classList.toggle('is-current', k === n); });
+		back.hidden = n === 0;
+		next.hidden = n === steps.length - 1;
+		send.hidden = n !== steps.length - 1;
+		bar.style.width = ((n + 1) / steps.length * 100) + '%';
+		count.textContent = 'Step ' + (n + 1) + ' of ' + steps.length;
+		if (focus) { steps[n].querySelector('legend').focus(); }
+	}
+	next.addEventListener('click', function () { if (valid(steps[i])) { show(i + 1, true); } });
+	back.addEventListener('click', function () { show(i - 1, true); });
+	form.addEventListener('change', function (e) {
+		// Picking an option moves on by itself (steps 1 and 2).
+		if (e.target.type === 'radio' && i < 2) { setTimeout(function () { show(i + 1, true); }, 220); }
+	});
+	form.addEventListener('keydown', function (e) {
+		if (e.key === 'Enter' && e.target.tagName !== 'TEXTAREA' && i < steps.length - 1) {
+			e.preventDefault();
+			if (valid(steps[i])) { show(i + 1, true); }
+		}
+	});
+	form.addEventListener('submit', function (e) {
+		for (var k = 0; k < steps.length; k++) {
+			if (!valid(steps[k])) { e.preventDefault(); show(k, false); return; }
+		}
+	});
+	var picked = form.querySelector('input[name="bw_service"]:checked');
+	show(picked ? 1 : 0, false);
+})();

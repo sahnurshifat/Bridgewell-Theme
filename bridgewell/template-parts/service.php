@@ -30,7 +30,7 @@ if ( ! $svc || ! $meta ) {
 				<h1><?php echo esc_html( $svc['headline'] ); ?></h1>
 				<p class="svc-hero__intro"><?php echo esc_html( $svc['intro'] ); ?></p>
 				<div class="hero__actions">
-					<a class="btn btn--primary" href="<?php echo esc_url( bw_url( 'get-a-quote' ) ); ?>">Get a free quote <?php echo bw_icon( 'arrow', 18 ); // phpcs:ignore WordPress.Security.EscapeOutput ?></a>
+					<a class="btn btn--primary" href="<?php echo esc_url( add_query_arg( 'service', $meta['slug'], bw_url( 'get-a-quote' ) ) ); ?>">Get a free quote <?php echo bw_icon( 'arrow', 18 ); // phpcs:ignore WordPress.Security.EscapeOutput ?></a>
 					<a class="btn btn--text" href="<?php echo esc_url( bw_contact()['whatsapp_url'] ); ?>">Ask on WhatsApp</a>
 				</div>
 			</div>

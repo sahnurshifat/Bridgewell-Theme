@@ -27,7 +27,7 @@ Never reuse a CSS class name without grepping first (a `.flow` clash broke the m
 - `assets/css/main.css` (single file), `assets/js/main.js` (menu, loader, accordion, carousel, portfolio stack).
 
 ## Status (update me)
-Theme v0.6.1 on staging. Done: homepage, portfolio (6 demo builds), 6 service pages, Services overview, Pricing, 404, blog index, header/footer with socials, loader, favicon, branding.
+Theme v0.7.0 (uploaded by owner after v0.6.1 on staging). Done: homepage, portfolio (6 demo builds), 6 service pages, Services overview, Pricing, 404, blog index, header/footer, loader, favicon, branding, Get a Quote (4-step form), Contact, Thank-you, Leads (CPT `bw_lead`, "Leads" admin menu, optional SMTP via wp-config BW_SMTP_* constants). Pages needed in WP (slugs): get-a-quote, contact, thank-you. Real form submit+email NOT yet tested on staging.
 Pages the owner must create in WP (slug matters): services, pricing, portfolio, and the 6 service slugs with Parent page = Services.
 
 ## Next (in this order unless the owner says otherwise)
