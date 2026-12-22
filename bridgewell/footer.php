@@ -23,8 +23,12 @@ $bw = bw_contact();
 			<ul class="footer-contact">
 				<li><?php echo bw_icon( 'chat', 18 ); // phpcs:ignore WordPress.Security.EscapeOutput ?> <a href="<?php echo esc_url( $bw['whatsapp_url'] ); ?>"><?php echo esc_html( $bw['whatsapp_display'] ); ?></a></li>
 				<li><?php echo bw_icon( 'mail', 18 ); // phpcs:ignore WordPress.Security.EscapeOutput ?> <a href="mailto:<?php echo esc_attr( $bw['email'] ); ?>"><?php echo esc_html( $bw['email'] ); ?></a></li>
-				<li><?php echo bw_icon( 'pin', 18 ); // phpcs:ignore WordPress.Security.EscapeOutput ?> <span><?php echo esc_html( $bw['location'] ); ?></span></li>
+				<li><?php echo bw_icon( 'pin', 18 ); // phpcs:ignore WordPress.Security.EscapeOutput ?> <span><?php echo esc_html( $bw['location'] ); ?><span class="live-time" data-dhaka-time></span></span></li>
 			</ul>
+			<?php $av = bw_availability(); ?>
+			<?php if ( 'closed' !== $av['status'] && $av['text'] ) : ?>
+				<p class="avail avail--<?php echo esc_attr( $av['status'] ); ?>"><span class="avail__dot" aria-hidden="true"></span><?php echo esc_html( $av['text'] ); ?></p>
+			<?php endif; ?>
 			<ul class="social" aria-label="<?php esc_attr_e( 'Social links', 'bridgewell' ); ?>">
 				<?php foreach ( bw_social_links() as $key => $link ) : ?>
 					<li><a href="<?php echo esc_url( $link['url'] ); ?>" aria-label="<?php echo esc_attr( $link['label'] ); ?>"<?php echo 'whatsapp' === $key ? '' : ' rel="noopener" target="_blank"'; ?>><?php echo bw_social_icon( $key ); // phpcs:ignore WordPress.Security.EscapeOutput ?></a></li>

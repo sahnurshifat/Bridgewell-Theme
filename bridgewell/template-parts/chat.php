@@ -12,7 +12,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 $bw  = bw_contact();
 $img = BW_URI . '/assets/img/';
 ?>
-<div class="chat" data-chat data-kb="<?php echo esc_url( BW_URI . '/assets/data/chatbot-kb.json?v=' . BW_VERSION ); ?>" data-ajax="<?php echo esc_url( admin_url( 'admin-ajax.php' ) ); ?>" data-wave="<?php echo esc_url( $img . 'bot-wave.webp' ); ?>" data-still="<?php echo esc_url( $img . 'bot.webp' ); ?>" data-wa="<?php echo esc_url( $bw['whatsapp_url'] ); ?>" data-email="<?php echo esc_attr( $bw['email'] ); ?>" data-quote="<?php echo esc_url( bw_url( 'get-a-quote' ) ); ?>" data-portfolio="<?php echo esc_url( bw_url( 'portfolio' ) ); ?>" data-pricing="<?php echo esc_url( bw_url( 'pricing' ) ); ?>">
+<div class="chat" data-chat data-kb="<?php echo esc_url( admin_url( 'admin-ajax.php?action=bw_kb&v=' . BW_VERSION ) ); ?>" data-ajax="<?php echo esc_url( admin_url( 'admin-ajax.php' ) ); ?>" data-wave="<?php echo esc_url( $img . 'bot-wave.webp' ); ?>" data-still="<?php echo esc_url( $img . 'bot.webp' ); ?>" data-wa="<?php echo esc_url( $bw['whatsapp_url'] ); ?>" data-email="<?php echo esc_attr( $bw['email'] ); ?>" data-quote="<?php echo esc_url( bw_url( 'get-a-quote' ) ); ?>" data-portfolio="<?php echo esc_url( bw_url( 'portfolio' ) ); ?>" data-pricing="<?php echo esc_url( bw_url( 'pricing' ) ); ?>">
 	<button type="button" class="chat__launch" data-chat-open aria-expanded="false" aria-controls="bw-chat-panel" aria-label="Chat with Bridgewell Digital">
 		<img src="<?php echo esc_url( $img . 'bot-sm.webp' ); ?>" alt="" width="48" height="48" decoding="async">
 		<span class="chat__launch-text">Ask us</span>

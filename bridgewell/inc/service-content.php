@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-function bw_service_content( $slug ) {
+function bw_service_content_raw( $slug ) {
 	$all = array(
 		'website-development'    => array(
 			'headline' => 'A website built for your business, not borrowed from a template.',
@@ -127,4 +127,19 @@ function bw_service_content( $slug ) {
 		),
 	);
 	return isset( $all[ $slug ] ) ? $all[ $slug ] : null;
+}
+
+/**
+ * Service copy with any price saved on Bridgewell > Pricing applied.
+ */
+function bw_service_content( $slug ) {
+	$item = bw_service_content_raw( $slug );
+	if ( ! $item ) {
+		return null;
+	}
+	$prices = get_option( 'bw_prices', array() );
+	if ( is_array( $prices ) && isset( $prices[ $slug ] ) && is_numeric( $prices[ $slug ] ) && $prices[ $slug ] > 0 ) {
+		$item['price'] = '$' . (int) $prices[ $slug ];
+	}
+	return $item;
 }

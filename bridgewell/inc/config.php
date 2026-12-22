@@ -61,16 +61,24 @@ function bw_services() {
  *
  * @return array
  */
+/**
+ * Values saved on the Bridgewell > Site info admin screen (empty array until saved).
+ */
+function bw_site_opt( $key, $default = '' ) {
+	$o = get_option( 'bw_site', array() );
+	return ( is_array( $o ) && isset( $o[ $key ] ) && '' !== $o[ $key ] ) ? $o[ $key ] : $default;
+}
+
 function bw_contact() {
-	$whatsapp_display = get_theme_mod( 'bw_whatsapp', '+880 1410 408542' );
+	$whatsapp_display = bw_site_opt( 'whatsapp', get_theme_mod( 'bw_whatsapp', '+880 1410 408542' ) );
 	$whatsapp_digits  = preg_replace( '/\D+/', '', $whatsapp_display );
-	$email            = sanitize_email( get_theme_mod( 'bw_email', 'hello@bridgewelldigital.com' ) );
+	$email            = sanitize_email( bw_site_opt( 'email', get_theme_mod( 'bw_email', 'hello@bridgewelldigital.com' ) ) );
 
 	return array(
 		'email'            => $email,
 		'whatsapp_display' => $whatsapp_display,
 		'whatsapp_url'     => 'https://wa.me/' . $whatsapp_digits . '?text=' . rawurlencode( "Hi Bridgewell Digital, I'd like to talk about a project." ),
-		'location'         => 'Dhaka, Bangladesh',
+		'location'         => bw_site_opt( 'location', 'Dhaka, Bangladesh' ),
 	);
 }
 
@@ -117,7 +125,7 @@ function bw_social_links() {
 		'x'         => 'X',
 	);
 	foreach ( $nets as $key => $label ) {
-		$url = get_theme_mod( 'bw_social_' . $key, bw_default_social( $key ) );
+		$url = bw_site_opt( $key, get_theme_mod( 'bw_social_' . $key, bw_default_social( $key ) ) );
 		if ( $url ) {
 			$links[ $key ] = array( 'label' => $label, 'url' => $url );
 		}
@@ -146,4 +154,23 @@ function bw_founder_photo( $class = 'about__img', $eager = false ) {
 		}
 	}
 	return '<img class="' . esc_attr( $class ) . '" src="' . esc_url( get_template_directory_uri() . '/assets/img/founder.webp' ) . '" alt="' . esc_attr( 'Shanur Alam Shifat, Founder of Bridgewell Digital' ) . '" width="900" height="1125" loading="' . ( $eager ? 'eager' : 'lazy' ) . '" decoding="async">';
+}
+
+/**
+ * Availability line. Status and text come from Bridgewell > Site info.
+ *
+ * @return array{status:string,text:string}
+ */
+function bw_availability() {
+	$status = bw_site_opt( 'availability', 'open' );
+	$texts  = array(
+		'open'   => 'Taking new projects',
+		'busy'   => 'Fully booked, taking enquiries for later',
+		'closed' => '',
+	);
+	$status = isset( $texts[ $status ] ) ? $status : 'open';
+	return array(
+		'status' => $status,
+		'text'   => bw_site_opt( 'availability_text', $texts[ $status ] ),
+	);
 }

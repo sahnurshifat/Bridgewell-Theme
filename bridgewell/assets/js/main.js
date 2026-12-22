@@ -162,3 +162,16 @@
 	var picked = form.querySelector('input[name="bw_service"]:checked');
 	show(picked ? 1 : 0, false);
 })();
+
+/* Live Dhaka time in the footer. */
+(function () {
+	var el = document.querySelector('[data-dhaka-time]');
+	if (!el || !window.Intl) { return; }
+	function tick() {
+		try {
+			el.textContent = ' \u00b7 ' + new Intl.DateTimeFormat('en-GB', { hour: 'numeric', minute: '2-digit', hour12: true, timeZone: 'Asia/Dhaka' }).format(new Date()) + ' now';
+		} catch (e) {}
+	}
+	tick();
+	setInterval(tick, 30000);
+})();
