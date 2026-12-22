@@ -163,6 +163,10 @@ add_action( 'admin_post_nopriv_bw_lead', 'bw_handle_lead' );
 add_action( 'admin_post_bw_lead', 'bw_handle_lead' );
 
 function bw_lead_redirect( $url, $flag = '' ) {
+	// The chat sends bw_ajax and wants a plain answer, not a redirect.
+	if ( ! empty( $_POST['bw_ajax'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification
+		wp_send_json( array( 'ok' => '' === $flag, 'flag' => $flag ) );
+	}
 	if ( $flag ) {
 		$url = add_query_arg( 'bw', $flag, $url );
 	}
@@ -323,3 +327,17 @@ function bw_form_hidden_fields( $form ) {
 	wp_nonce_field( 'bw_lead', 'bw_nonce' );
 	echo '<div class="hp" aria-hidden="true"><label>Leave this empty <input type="text" name="bw_website" tabindex="-1" autocomplete="off"></label></div>';
 }
+
+
+/* Fresh nonce for the chat form, so cached pages cannot make it expire. */
+function bw_chat_nonce() {
+	nocache_headers();
+	wp_send_json(
+		array(
+			'nonce' => wp_create_nonce( 'bw_lead' ),
+			't'     => time() - 5,
+		)
+	);
+}
+add_action( 'wp_ajax_nopriv_bw_chat_nonce', 'bw_chat_nonce' );
+add_action( 'wp_ajax_bw_chat_nonce', 'bw_chat_nonce' );

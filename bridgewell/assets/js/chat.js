@@ -82,6 +82,7 @@
 			b.addEventListener('click', function () { ask(q); });
 			chips.appendChild(b);
 		});
+		log.scrollTop = log.scrollHeight;
 	}
 
 	/* ---------- language ---------- */
@@ -226,31 +227,48 @@
 	}
 
 	/* ---------- lead form ---------- */
+	var errBox = root.querySelector('[data-chat-err]');
+	function showErr(t) { errBox.textContent = t; errBox.hidden = !t; }
+	function freshNonce() {
+		return fetch(D.ajax + '?action=bw_chat_nonce', { credentials: 'same-origin', cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (j) {
+			if (j && j.nonce) { lead.elements.bw_nonce.value = j.nonce; lead.elements.bw_t.value = j.t; }
+		}).catch(function () {});
+	}
 	function openLead() {
-		lead.hidden = false; form.hidden = true; chips.hidden = true;
+		lead.hidden = false; form.hidden = true; chips.hidden = true; showErr('');
 		if (!leadMsg.value && asked.length) { leadMsg.value = 'About: ' + asked.slice(-3).join(' / '); }
+		freshNonce();
 		lead.querySelector('input[name="bw_name"]').focus();
 	}
 	function closeLead() { lead.hidden = true; form.hidden = false; chips.hidden = false; }
 	root.querySelector('[data-chat-lead-cancel]').addEventListener('click', closeLead);
-	lead.addEventListener('submit', function (e) {
-		e.preventDefault();
-		var name = lead.elements.bw_name.value.trim(), btn = lead.querySelector('button[type="submit"]');
-		btn.disabled = true;
-		fetch(lead.action, { method: 'POST', body: new FormData(lead), credentials: 'same-origin' }).then(function (r) {
+
+	function send(retry) {
+		var btn = lead.querySelector('button[type="submit"]'), name = lead.elements.bw_name.value.trim();
+		var fd = new FormData(lead);
+		fd.append('bw_ajax', '1');
+		btn.disabled = true; showErr('');
+		fetch(lead.getAttribute('action'), { method: 'POST', body: fd, credentials: 'same-origin' }).then(function (r) { return r.json(); }).then(function (j) {
 			btn.disabled = false;
-			closeLead();
-			if (r.url && /thank-you/.test(r.url)) {
+			if (j && j.ok) {
+				closeLead(); lead.reset();
 				say('bot', 'Thanks, ' + name + '. The team has your message and will reply by email. Nothing is booked until they confirm.');
-				lead.reset();
+			} else if (j && j.flag === 'expired' && !retry) {
+				freshNonce().then(function () { send(true); });
+			} else if (j && j.flag === 'slow') {
+				closeLead();
+				say('bot', 'You have sent a few messages already. Please message us on WhatsApp or email ' + D.email + '.', ['wa', 'email']);
+			} else if (j && j.flag === 'error') {
+				showErr('Please check your name, a full email address (like name@example.com) and a message of a few words.');
 			} else {
-				say('bot', 'That did not go through. Please check your email address, or write to ' + D.email + ' or message us on WhatsApp.', ['wa', 'email']);
+				showErr('Could not send. Please try again, or email ' + D.email + '.');
 			}
-		}, function () {
-			btn.disabled = false; closeLead();
-			say('bot', 'That did not go through. Please write to ' + D.email + ' or message us on WhatsApp.', ['wa', 'email']);
+		}).catch(function () {
+			btn.disabled = false;
+			showErr('Could not send. Please try again, or email ' + D.email + '.');
 		});
-	});
+	}
+	lead.addEventListener('submit', function (e) { e.preventDefault(); send(false); });
 
 	/* ---------- open / close ---------- */
 	function load() {

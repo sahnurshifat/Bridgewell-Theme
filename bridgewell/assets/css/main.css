@@ -275,7 +275,7 @@ p {
 	position: sticky;
 	top: 0;
 	z-index: 50;
-	background: rgba(255, 255, 255, 0.97);
+	background: #fff;
 	border-bottom: 1px solid var(--line);
 }
 
@@ -1573,3 +1573,11 @@ form.qform:not(.is-stepped) [data-qnext], form.qform:not(.is-stepped) [data-qbac
 	.chat__panel { position: fixed; right: 0; left: 0; bottom: 0; width: 100%; height: min(86vh, 640px); border-radius: 20px 20px 0 0; }
 }
 @media (prefers-reduced-motion: reduce) { .chat__launch { transition: none; } }
+/* chat layout: nothing may shrink over the message log */
+.chat__head, .chat__ask, .chat__lead { flex: 0 0 auto; }
+.chat__log { flex: 1 1 0; min-height: 0; }
+.chat__chips { flex: 0 0 auto; flex-wrap: nowrap; overflow-x: auto; padding-bottom: 12px; scrollbar-width: thin; }
+.chat__chips button { flex: 0 0 auto; white-space: nowrap; }
+.chat__err { margin: 0; padding: 8px 12px; border-radius: 10px; background: #fff1f0; color: #9a1b12; font-size: .9rem; }
+.chat__err[hidden] { display: none; }
+.chat__lead { max-height: 70%; }
