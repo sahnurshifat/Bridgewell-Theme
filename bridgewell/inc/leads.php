@@ -176,8 +176,11 @@ function bw_client_ip() {
 }
 
 function bw_handle_lead() {
-	$form = isset( $_POST['bw_form'] ) && 'contact' === $_POST['bw_form'] ? 'contact' : 'quote';
-	$back = 'contact' === $form ? bw_url( 'contact' ) : bw_url( 'get-a-quote' );
+	$form = 'quote';
+	if ( isset( $_POST['bw_form'] ) && in_array( $_POST['bw_form'], array( 'contact', 'chat' ), true ) ) {
+		$form = $_POST['bw_form'];
+	}
+	$back = 'quote' === $form ? bw_url( 'get-a-quote' ) : bw_url( 'contact' );
 
 	if ( ! isset( $_POST['bw_nonce'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['bw_nonce'] ) ), 'bw_lead' ) ) {
 		bw_lead_redirect( $back, 'expired' );
@@ -251,7 +254,7 @@ function bw_handle_lead() {
 	}
 
 	$to      = bw_contact()['email'];
-	$subject = ( 'contact' === $form ? 'New message: ' : 'New quote request: ' ) . $title;
+	$subject = ( 'quote' === $form ? 'New quote request: ' : ( 'chat' === $form ? 'New chat enquiry: ' : 'New message: ' ) ) . $title;
 	$body    = "Name: $name\nEmail: $email\nWhatsApp: " . ( $whatsapp ? $whatsapp : '-' ) . "\nWants: " . ( $service ? $service : '-' ) . "\nBudget: " . ( $budget ? $budget : '-' ) . "\n\nMessage:\n$message\n\n--\nSent from the " . $form . " form on " . home_url( '/' ) . "\n";
 	$headers = array( 'Reply-To: ' . $name . ' <' . $email . '>' );
 	wp_mail( $to, wp_specialchars_decode( $subject ), $body, $headers );

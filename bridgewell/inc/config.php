@@ -133,3 +133,14 @@ function bw_default_social( $key ) {
 	);
 	return isset( $defaults[ $key ] ) ? $defaults[ $key ] : '';
 }
+
+/**
+ * Founder photo: the Customizer upload if set, otherwise the bundled photo.
+ */
+function bw_founder_photo( $class = 'about__img', $eager = false ) {
+	$id = (int) get_theme_mod( 'bw_about_photo', 0 );
+	if ( $id ) {
+		return wp_get_attachment_image( $id, 'large', false, array( 'class' => $class, 'loading' => $eager ? 'eager' : 'lazy', 'decoding' => 'async' ) );
+	}
+	return '<img class="' . esc_attr( $class ) . '" src="' . esc_url( get_template_directory_uri() . '/assets/img/founder.webp' ) . '" alt="' . esc_attr( 'Shanur Alam Shifat, Founder of Bridgewell Digital' ) . '" width="900" height="1125" loading="' . ( $eager ? 'eager' : 'lazy' ) . '" decoding="async">';
+}

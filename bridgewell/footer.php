@@ -71,6 +71,7 @@ $bw = bw_contact();
 	</div>
 </footer>
 
+<?php get_template_part( "template-parts/chat" ); ?>
 <?php wp_footer(); ?>
 </body>
 </html>

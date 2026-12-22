@@ -49,6 +49,17 @@ add_action(
 				'strategy'  => 'defer',
 			)
 		);
+		$chatjs = BW_DIR . '/assets/js/chat.js';
+		wp_enqueue_script(
+			'bridgewell-chat',
+			BW_URI . '/assets/js/chat.js',
+			array(),
+			file_exists( $chatjs ) ? filemtime( $chatjs ) : BW_VERSION,
+			array(
+				'in_footer' => true,
+				'strategy'  => 'defer',
+			)
+		);
 
 		// The homepage is plain PHP markup, so skip the block editor styles there.
 		if ( is_front_page() ) {

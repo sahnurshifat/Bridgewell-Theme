@@ -23,8 +23,9 @@ $text    = get_theme_mod( 'bw_about_text', bw_default_about_text() );
 
 	<section class="section">
 		<div class="container story">
-			<h2>Who we are</h2>
+			<div class="story__photo"><?php echo bw_founder_photo( 'story__img' ); // phpcs:ignore WordPress.Security.EscapeOutput ?></div>
 			<div class="story__body">
+				<h2>Who we are</h2>
 				<p><?php echo esc_html( $text ); ?></p>
 				<p class="about__sign"><span class="about__name"><?php echo esc_html( $founder['name'] ); ?></span> <span class="about__role">&middot; <?php echo esc_html( $founder['title'] ); ?>, Bridgewell Digital</span></p>
 			</div>

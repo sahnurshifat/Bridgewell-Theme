@@ -27,7 +27,7 @@ Never reuse a CSS class name without grepping first (a `.flow` clash broke the m
 - `assets/css/main.css` (single file), `assets/js/main.js` (menu, loader, accordion, carousel, portfolio stack).
 
 ## Status (update me)
-Theme v0.8.0. Done: homepage (About teaser is text-only, no photo by owner decision), portfolio (6 demo builds), 6 service pages, Services overview, Pricing, About, FAQ (content in inc/faq-content.php, FAQPage schema), Privacy/Terms/Cookie pages (text in inc/legal-content.php, owner should review), 404, blog index, header/footer, loader, branding, Get a Quote (4-step), Contact, Thank-you, Leads (CPT bw_lead, optional SMTP via wp-config BW_SMTP_*). Pages needed in WP (slugs): get-a-quote, contact, thank-you, about, faq, privacy-policy, terms-of-service, cookie-policy. Quote form confirmed working on staging.
+Theme v0.9.0. Done: homepage, portfolio (6 demo builds), 6 service pages, Services overview, Pricing, About (founder photo assets/img/founder.webp), FAQ (inc/faq-content.php), Privacy/Terms/Cookie (inc/legal-content.php), 404, blog index, header/footer, loader, Get a Quote, Contact, Thank-you, Leads (CPT bw_lead; optional SMTP via wp-config BW_SMTP_*), Chatbot (template-parts/chat.php + assets/js/chat.js; answers ONLY from assets/data/chatbot-kb.json; blank answer = hand off to team; lead form posts bw_form=chat). To add an answer, edit the JSON (blank "answer" means "team confirms"). Pages needed in WP (slugs): get-a-quote, contact, thank-you, about, faq, privacy-policy, terms-of-service, cookie-policy.
 Pages the owner must create in WP (slug matters): services, pricing, portfolio, and the 6 service slugs with Parent page = Services.
 
 ## Next (in this order unless the owner says otherwise)

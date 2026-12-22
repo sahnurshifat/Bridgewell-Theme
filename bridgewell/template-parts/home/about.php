@@ -12,7 +12,11 @@ if ( ! defined( 'ABSPATH' ) ) {
 $about_text  = get_theme_mod( 'bw_about_text', bw_default_about_text() );
 ?>
 <section class="section" id="about">
-	<div class="container about about--text">
+	<div class="container about">
+		<div class="about__photo">
+			<?php echo bw_founder_photo(); // phpcs:ignore WordPress.Security.EscapeOutput ?>
+		</div>
+
 		<div class="about__copy">
 			<h2>A Dhaka studio that talks to you like a person.</h2>
 			<p><?php echo esc_html( $about_text ); ?></p>

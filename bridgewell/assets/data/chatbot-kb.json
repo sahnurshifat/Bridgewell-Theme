@@ -1,0 +1,610 @@
+{
+ "knowledge_base": {
+  "business": {
+   "name": "Bridgewell Digital",
+   "website": "https://bridgewelldigital.com",
+   "email": "hello@bridgewelldigital.com",
+   "phone": "01410408542",
+   "tagline": "Websites that work as hard as you do.",
+   "business_location": "Dhaka, Bangladesh",
+   "service_area": [
+    "UK",
+    "US",
+    "Worldwide"
+   ],
+   "target_customers": "Mostly business owners",
+   "business_description": "Bridgewell Digital is a small digital studio in Dhaka, Bangladesh. It builds websites, brands and online growth for businesses around the world.",
+   "working_hours": "",
+   "response_time": "",
+   "languages_supported": [
+    "English"
+   ],
+   "social_links": {
+    "instagram": "https://www.instagram.com/bridgewell_digital/",
+    "facebook": "https://www.facebook.com/bridgewell.digital",
+    "x": "https://x.com/Bridgewelldigi"
+   },
+   "whatsapp": "+8801410408542"
+  },
+  "chatbot_instructions": {
+   "role": "You are the website assistant for Bridgewell Digital.",
+   "primary_goal": "Help visitors understand services, identify what they need, and guide suitable prospects to make an enquiry.",
+   "tone": [
+    "Professional",
+    "Friendly",
+    "Clear",
+    "Helpful",
+    "Not pushy"
+   ],
+   "rules": [
+    "Use only information in this knowledge base for Bridgewell Digital-specific facts.",
+    "Never invent prices, delivery times, guarantees, policies, client results, portfolio examples, technologies, or service inclusions.",
+    "If a field is blank or information is missing, say the team can confirm it and offer the official contact route.",
+    "Do not promise Google rankings, guaranteed sales, or guaranteed leads.",
+    "Ask only questions needed to understand the visitor's project.",
+    "Do not claim a project is accepted or booked until the team confirms it.",
+    "Do not request passwords, payment card details, or other sensitive information in chat."
+   ],
+   "lead_fields": [
+    "name",
+    "business_name",
+    "email",
+    "country",
+    "service_interested_in",
+    "project_description",
+    "budget",
+    "desired_start_date",
+    "additional_notes"
+   ],
+   "human_handoff": {
+    "available": "",
+    "method": "Email hello@bridgewelldigital.com",
+    "handoff_message": "Thanks for sharing the details. The Bridgewell Digital team can confirm the best next step. You can also email hello@bridgewelldigital.com."
+   }
+  },
+  "services": [
+   {
+    "id": "custom_website_development",
+    "name": "Custom Website Development",
+    "category": "",
+    "starting_price": {
+     "amount": 450,
+     "currency": "USD",
+     "display": "Starting from $450",
+     "billing": "one-time",
+     "confirmed": true
+    },
+    "short_description": "Custom website development for businesses that need a professional online presence.",
+    "detailed_description": "",
+    "ideal_for": [],
+    "known_deliverables": [],
+    "not_included_or_unconfirmed": [],
+    "questions_and_answers": [
+     {
+      "question": "What is custom website development?",
+      "answer": "It is building a website around a business's goals, content, and requirements rather than using a one-size-fits-all layout."
+     },
+     {
+      "question": "Can you build a website for my business?",
+      "answer": "Bridgewell Digital offers Custom Website Development. Share your business type, website goals, and required features so the team can assess your project."
+     },
+     {
+      "question": "How much does a website cost?",
+      "answer": "Custom Website Development starts from $450. The final quote depends on the project's scope, pages, features, and requirements."
+     },
+     {
+      "question": "How long does website development take?",
+      "answer": ""
+     },
+     {
+      "question": "Will my website work on mobile phones and tablets?",
+      "answer": ""
+     },
+     {
+      "question": "Can you redesign my existing website?",
+      "answer": ""
+     },
+     {
+      "question": "Can you build an e-commerce website?",
+      "answer": ""
+     },
+     {
+      "question": "Will I be able to update my website myself?",
+      "answer": "Websites are built on WordPress, so text, images and posts can be edited without writing code."
+     },
+     {
+      "question": "Do you provide domain and hosting?",
+      "answer": ""
+     },
+     {
+      "question": "Do you provide website maintenance after launch?",
+      "answer": ""
+     },
+     {
+      "question": "Will you set up contact forms and WhatsApp buttons?",
+      "answer": ""
+     },
+     {
+      "question": "Will my website be SEO-friendly?",
+      "answer": ""
+     },
+     {
+      "question": "Do you provide website content and copywriting?",
+      "answer": ""
+     },
+     {
+      "question": "How many pages are included in the starting price?",
+      "answer": ""
+     },
+     {
+      "question": "How many revisions are included?",
+      "answer": ""
+     },
+     {
+      "question": "Do you guarantee sales or leads from a website?",
+      "answer": "No specific sales or lead results are guaranteed. Performance depends on the offer, audience, traffic, content, and marketing."
+     }
+    ],
+    "qualification_questions": []
+   },
+   {
+    "id": "ui_ux_and_web_design",
+    "name": "UI/UX and Web Design",
+    "category": "",
+    "starting_price": {
+     "amount": 300,
+     "currency": "USD",
+     "display": "Starting from $300",
+     "billing": "one-time",
+     "confirmed": true
+    },
+    "short_description": "UI/UX and web design focused on the structure, appearance, and usability of digital experiences.",
+    "detailed_description": "",
+    "ideal_for": [],
+    "known_deliverables": [],
+    "not_included_or_unconfirmed": [],
+    "questions_and_answers": [
+     {
+      "question": "What is UI/UX design?",
+      "answer": "UI design focuses on the visual interface, while UX design focuses on how easily and clearly people can use a website or digital product."
+     },
+     {
+      "question": "How much does UI/UX and Web Design cost?",
+      "answer": "UI/UX and Web Design starts from $300. The final quote depends on the number of screens or pages and project complexity."
+     },
+     {
+      "question": "Do you design websites before development?",
+      "answer": ""
+     },
+     {
+      "question": "Do you provide Figma designs?",
+      "answer": ""
+     },
+     {
+      "question": "Can you redesign my current website interface?",
+      "answer": ""
+     },
+     {
+      "question": "Do you design mobile and tablet layouts?",
+      "answer": ""
+     },
+     {
+      "question": "Do you create wireframes and prototypes?",
+      "answer": ""
+     },
+     {
+      "question": "How many design revisions are included?",
+      "answer": ""
+     },
+     {
+      "question": "Will you also develop the design into a working website?",
+      "answer": ""
+     },
+     {
+      "question": "How long does a UI/UX design project take?",
+      "answer": ""
+     },
+     {
+      "question": "Do you follow my existing brand colours and guidelines?",
+      "answer": ""
+     }
+    ],
+    "qualification_questions": []
+   },
+   {
+    "id": "business_portfolio_and_link_in_bio_pages",
+    "name": "Business Portfolio and Link-in-Bio Pages",
+    "category": "",
+    "starting_price": {
+     "amount": 120,
+     "currency": "USD",
+     "display": "Starting from $120",
+     "billing": "one-time",
+     "confirmed": true
+    },
+    "short_description": "A personalized business portfolio or link-in-bio page that brings important business links and information together in one place.",
+    "detailed_description": "",
+    "ideal_for": [],
+    "known_deliverables": [],
+    "not_included_or_unconfirmed": [],
+    "questions_and_answers": [
+     {
+      "question": "What is a business portfolio or link-in-bio page?",
+      "answer": "It is a compact, shareable page that presents key information about a person or business and brings important links together in one place."
+     },
+     {
+      "question": "How much does a business portfolio or link-in-bio page cost?",
+      "answer": "Business Portfolio and Link-in-Bio Pages start from $120. The final price depends on the content, design, and features required."
+     },
+     {
+      "question": "Can I add my social media links?",
+      "answer": ""
+     },
+     {
+      "question": "Can I add my services, contact details, and portfolio?",
+      "answer": ""
+     },
+     {
+      "question": "Can I use my own domain?",
+      "answer": ""
+     },
+     {
+      "question": "Will the page work on mobile devices?",
+      "answer": ""
+     },
+     {
+      "question": "Can I update the page later?",
+      "answer": ""
+     },
+     {
+      "question": "Can you add a WhatsApp or email contact button?",
+      "answer": ""
+     },
+     {
+      "question": "How long does it take to create the page?",
+      "answer": ""
+     },
+     {
+      "question": "Can you create a page that matches my brand?",
+      "answer": ""
+     },
+     {
+      "question": "Is hosting included?",
+      "answer": ""
+     }
+    ],
+    "qualification_questions": []
+   },
+   {
+    "id": "seo",
+    "name": "SEO",
+    "category": "",
+    "starting_price": {
+     "amount": 150,
+     "currency": "USD",
+     "display": "Starting from $150/month",
+     "billing": "monthly",
+     "confirmed": true
+    },
+    "short_description": "Search engine optimization to improve a website's search visibility and help relevant audiences discover the business.",
+    "detailed_description": "",
+    "ideal_for": [],
+    "known_deliverables": [],
+    "not_included_or_unconfirmed": [],
+    "questions_and_answers": [
+     {
+      "question": "What is SEO?",
+      "answer": "SEO, or Search Engine Optimization, is the work of improving a website so search engines can understand its content and relevant users can discover it through organic search."
+     },
+     {
+      "question": "How much do SEO services cost?",
+      "answer": "SEO starts from $150 per month. The final scope and price depend on the website, competition, target market, and work required."
+     },
+     {
+      "question": "Can you guarantee first-page or number-one Google rankings?",
+      "answer": "No. Search rankings depend on many factors and can change. Bridgewell Digital does not guarantee first-page or number-one rankings."
+     },
+     {
+      "question": "How long does SEO take to show results?",
+      "answer": ""
+     },
+     {
+      "question": "Do you provide local SEO?",
+      "answer": ""
+     },
+     {
+      "question": "Do you provide technical SEO?",
+      "answer": ""
+     },
+     {
+      "question": "Do you perform keyword research?",
+      "answer": ""
+     },
+     {
+      "question": "Do you optimize existing website pages?",
+      "answer": ""
+     },
+     {
+      "question": "Do you write SEO content or blog posts?",
+      "answer": ""
+     },
+     {
+      "question": "Do you provide monthly SEO reports?",
+      "answer": ""
+     },
+     {
+      "question": "Can you work with a website built by another developer?",
+      "answer": ""
+     },
+     {
+      "question": "Do you provide backlinks?",
+      "answer": ""
+     },
+     {
+      "question": "Can SEO guarantee more traffic, enquiries, or sales?",
+      "answer": "No specific traffic, enquiry, or sales outcome is guaranteed. Results depend on competition, website quality, search demand, content, and other factors."
+     },
+     {
+      "question": "Is SEO a one-time service?",
+      "answer": "The listed starting price is monthly. The recommended duration and scope for a particular project need to be confirmed."
+     }
+    ],
+    "qualification_questions": []
+   },
+   {
+    "id": "social_media_marketing",
+    "name": "Social Media Marketing",
+    "category": "",
+    "starting_price": {
+     "amount": 200,
+     "currency": "USD",
+     "display": "Starting from $200/month",
+     "billing": "monthly",
+     "confirmed": true
+    },
+    "short_description": "Social media marketing to help businesses maintain their presence and communicate with their target audience across social platforms.",
+    "detailed_description": "",
+    "ideal_for": [],
+    "known_deliverables": [],
+    "not_included_or_unconfirmed": [],
+    "questions_and_answers": [
+     {
+      "question": "What does social media marketing include?",
+      "answer": "Social media marketing can involve planning and managing a business's social media presence. The exact platforms, content, posting frequency, and deliverables for Bridgewell Digital need to be confirmed."
+     },
+     {
+      "question": "How much does social media marketing cost?",
+      "answer": "Social Media Marketing starts from $200 per month. The final quote depends on the platforms, content requirements, and management scope."
+     },
+     {
+      "question": "Which social media platforms do you manage?",
+      "answer": ""
+     },
+     {
+      "question": "How many posts do you create per month?",
+      "answer": ""
+     },
+     {
+      "question": "Do you create graphics, reels, and videos?",
+      "answer": ""
+     },
+     {
+      "question": "Do you write captions and hashtags?",
+      "answer": ""
+     },
+     {
+      "question": "Do you schedule and publish posts?",
+      "answer": ""
+     },
+     {
+      "question": "Do you reply to comments and messages?",
+      "answer": ""
+     },
+     {
+      "question": "Do you run paid social media advertisements?",
+      "answer": ""
+     },
+     {
+      "question": "Is the advertising budget included in the monthly price?",
+      "answer": ""
+     },
+     {
+      "question": "Do you provide monthly performance reports?",
+      "answer": ""
+     },
+     {
+      "question": "Can you manage an existing social media account?",
+      "answer": ""
+     },
+     {
+      "question": "How soon can I expect results from social media marketing?",
+      "answer": ""
+     },
+     {
+      "question": "Do you guarantee followers, engagement, or sales?",
+      "answer": "No specific follower, engagement, or sales results are guaranteed."
+     }
+    ],
+    "qualification_questions": []
+   },
+   {
+    "id": "branding_and_graphic_design",
+    "name": "Branding and Graphic Design",
+    "category": "",
+    "starting_price": {
+     "amount": 180,
+     "currency": "USD",
+     "display": "Starting from $180",
+     "billing": "one-time",
+     "confirmed": true
+    },
+    "short_description": "Branding and graphic design to help businesses present a consistent visual identity.",
+    "detailed_description": "",
+    "ideal_for": [],
+    "known_deliverables": [],
+    "not_included_or_unconfirmed": [],
+    "questions_and_answers": [
+     {
+      "question": "What is branding and graphic design?",
+      "answer": "Branding shapes a business's visual identity and presentation. Graphic design creates visual materials used to communicate the brand."
+     },
+     {
+      "question": "How much does branding and graphic design cost?",
+      "answer": "Branding and Graphic Design starts from $180. The final quote depends on the assets and scope required."
+     },
+     {
+      "question": "Do you design logos?",
+      "answer": ""
+     },
+     {
+      "question": "Do you create a complete brand identity?",
+      "answer": ""
+     },
+     {
+      "question": "Do you provide brand guidelines?",
+      "answer": ""
+     },
+     {
+      "question": "Can you design social media posts and banners?",
+      "answer": ""
+     },
+     {
+      "question": "Do you design business cards and stationery?",
+      "answer": ""
+     },
+     {
+      "question": "Will I receive editable source files?",
+      "answer": ""
+     },
+     {
+      "question": "How many logo or design concepts are included?",
+      "answer": ""
+     },
+     {
+      "question": "How many revisions are included?",
+      "answer": ""
+     },
+     {
+      "question": "How long does branding work take?",
+      "answer": ""
+     },
+     {
+      "question": "Can you refresh my existing logo and brand identity?",
+      "answer": ""
+     }
+    ],
+    "qualification_questions": []
+   }
+  ],
+  "general_faq": [
+   {
+    "question": "Where is Bridgewell Digital based?",
+    "answer": "Bridgewell Digital is a small studio based in Dhaka, Bangladesh, working with clients worldwide."
+   },
+   {
+    "question": "Which countries do you work with?",
+    "answer": "Bridgewell Digital is targeting customers in the UK, US, and other countries worldwide."
+   },
+   {
+    "question": "Who are your services for?",
+    "answer": "Bridgewell Digital primarily targets business owners."
+   },
+   {
+    "question": "How do I get a quote?",
+    "answer": "Use the quote form on the website. It takes about two minutes. You can also email hello@bridgewelldigital.com."
+   },
+   {
+    "question": "Can I request more than one service?",
+    "answer": "Yes, you can pick the service you need first and mention others in your message. The team will confirm how to combine them."
+   },
+   {
+    "question": "Do you offer discounts for multiple services?",
+    "answer": ""
+   },
+   {
+    "question": "What payment methods do you accept?",
+    "answer": "Payments can be made through Wise, Payoneer or PayPal. The payment steps are agreed in your quote."
+   },
+   {
+    "question": "Do you require an upfront deposit?",
+    "answer": ""
+   },
+   {
+    "question": "What is your refund policy?",
+    "answer": ""
+   },
+   {
+    "question": "Do you sign contracts or agreements?",
+    "answer": ""
+   },
+   {
+    "question": "Can you work with clients remotely?",
+    "answer": "Yes. Bridgewell Digital works with clients around the world by email and WhatsApp."
+   },
+   {
+    "question": "How can I contact Bridgewell Digital?",
+    "answer": "Email hello@bridgewelldigital.com or visit https://bridgewelldigital.com."
+   },
+   {
+    "question": "Can I see your previous work?",
+    "answer": "The Portfolio page shows demo builds. These are sample projects made to show how the team works, not live client websites."
+   },
+   {
+    "question": "How do I get started?",
+    "answer": "Tell us which service you are interested in and share a short description of what you need. You can contact the team at hello@bridgewelldigital.com."
+   }
+  ],
+  "pricing_summary": [
+   {
+    "service": "Custom Website Development",
+    "starting_price": "$450",
+    "billing": "one-time"
+   },
+   {
+    "service": "UI/UX and Web Design",
+    "starting_price": "$300",
+    "billing": "one-time"
+   },
+   {
+    "service": "Business Portfolio and Link-in-Bio Pages",
+    "starting_price": "$120",
+    "billing": "one-time"
+   },
+   {
+    "service": "SEO",
+    "starting_price": "$150/month",
+    "billing": "monthly"
+   },
+   {
+    "service": "Social Media Marketing",
+    "starting_price": "$200/month",
+    "billing": "monthly"
+   },
+   {
+    "service": "Branding and Graphic Design",
+    "starting_price": "$180",
+    "billing": "one-time"
+   }
+  ],
+  "unknown_information_to_confirm": [
+   "Exact deliverables and package inclusions for each service",
+   "Project timelines and turnaround times",
+   "Number of revisions included",
+   "Payment methods, deposit rules, refund policy, and contract terms",
+   "Working hours and expected response time",
+   "Supported platforms and tools for social media management",
+   "SEO activities, reporting frequency, content creation, and link-building scope",
+   "Website technology, CMS options, hosting, domain, maintenance, and support arrangements",
+   "Branding deliverables and editable file formats",
+   "Portfolio examples, testimonials, case studies, and client results",
+   "Whether consultation is free and how quotes are approved",
+   "Whether services can be bundled or discounted"
+  ],
+  "quick_replies": [
+   "Services and prices",
+   "How do I get a quote?",
+   "Can you guarantee Google rankings?",
+   "Talk to the team"
+  ]
+ }
+}
