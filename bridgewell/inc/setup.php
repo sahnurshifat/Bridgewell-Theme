@@ -83,7 +83,7 @@ add_action(
 
 		echo '<link rel="preload" href="' . esc_url( $fonts . 'montserrat-latin-wght-normal.woff2' ) . '" as="font" type="font/woff2" crossorigin>' . "\n";
 		echo '<link rel="preload" href="' . esc_url( $fonts . 'nunito-sans-latin-wght-normal.woff2' ) . '" as="font" type="font/woff2" crossorigin>' . "\n";
-		if ( is_page( 'thank-you' ) ) {
+		if ( is_page( 'thank-you' ) || is_page( 'panel' ) ) {
 			echo '<meta name="robots" content="noindex,nofollow">' . "\n";
 		}
 		echo '<meta name="theme-color" content="#051336">' . "\n";

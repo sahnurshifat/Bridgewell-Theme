@@ -161,13 +161,28 @@ function bw_admin_guard( $action ) {
 }
 
 function bw_admin_back( $page ) {
+	// Forms shown inside the Bridgewell panel send bw_back (a URL on this site).
+	$back = isset( $_POST['bw_back'] ) ? esc_url_raw( wp_unslash( $_POST['bw_back'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification
+	if ( $back && 0 === strpos( $back, home_url( '/' ) ) ) {
+		wp_safe_redirect( add_query_arg( 'saved', '1', $back ) );
+		exit;
+	}
 	wp_safe_redirect( admin_url( 'admin.php?page=' . $page . '&saved=1' ) );
 	exit;
 }
 
+/**
+ * Hidden field that sends the visitor back to the panel after saving.
+ */
+function bw_panel_back_field() {
+	if ( ! empty( $GLOBALS['bw_in_panel'] ) ) {
+		echo '<input type="hidden" name="bw_back" value="' . esc_url( bw_panel_url( isset( $_GET['v'] ) ? sanitize_key( wp_unslash( $_GET['v'] ) ) : '' ) ) . '">'; // phpcs:ignore WordPress.Security.NonceVerification
+	}
+}
+
 /* ---------- Site info ---------- */
 
-function bw_screen_site() {
+function bw_screen_site( $panel = false ) {
 	if ( ! current_user_can( 'manage_options' ) ) {
 		return;
 	}
@@ -178,12 +193,12 @@ function bw_screen_site() {
 	};
 	$bw = bw_contact();
 	?>
-	<div class="wrap bwa">
-		<h1>Site info</h1>
+	<div class="<?php echo $panel ? 'wrapin' : 'wrap bwa'; ?>">
+		<?php if ( ! $panel ) : ?><h1>Site info</h1><?php endif; ?>
 		<?php bw_admin_saved_notice(); ?>
 		<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
 			<input type="hidden" name="action" value="bw_save_site">
-			<?php wp_nonce_field( 'bw_save_site' ); ?>
+			<?php wp_nonce_field( 'bw_save_site' ); bw_panel_back_field(); ?>
 
 			<div class="card"><h2>Contact</h2>
 				<div class="row">
@@ -217,7 +232,7 @@ function bw_screen_site() {
 					<?php endforeach; ?>
 				</div>
 			</div>
-			<?php submit_button( 'Save site info' ); ?>
+			<p><button type="submit" class="button button-primary">Save site info</button></p>
 		</form>
 	</div>
 	<?php
@@ -247,20 +262,20 @@ add_action(
 
 /* ---------- Pricing ---------- */
 
-function bw_screen_pricing() {
+function bw_screen_pricing( $panel = false ) {
 	if ( ! current_user_can( 'manage_options' ) ) {
 		return;
 	}
 	$saved = get_option( 'bw_prices', array() );
 	$saved = is_array( $saved ) ? $saved : array();
 	?>
-	<div class="wrap bwa">
-		<h1>Pricing</h1>
+	<div class="<?php echo $panel ? 'wrapin' : 'wrap bwa'; ?>">
+		<?php if ( ! $panel ) : ?><h1>Pricing</h1><?php endif; ?>
 		<?php bw_admin_saved_notice(); ?>
 		<p>Starting prices in US dollars. They update the service pages, the Pricing page and the chatbot together. Leave a box empty to use the default.</p>
 		<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
 			<input type="hidden" name="action" value="bw_save_prices">
-			<?php wp_nonce_field( 'bw_save_prices' ); ?>
+			<?php wp_nonce_field( 'bw_save_prices' ); bw_panel_back_field(); ?>
 			<div class="card">
 				<?php
 				foreach ( bw_services() as $s ) :
@@ -273,7 +288,7 @@ function bw_screen_pricing() {
 					</div>
 				<?php endforeach; ?>
 			</div>
-			<?php submit_button( 'Save prices' ); ?>
+			<p><button type="submit" class="button button-primary">Save prices</button></p>
 		</form>
 	</div>
 	<?php
@@ -303,7 +318,7 @@ add_action(
 
 /* ---------- Chatbot answers ---------- */
 
-function bw_screen_chat() {
+function bw_screen_chat( $panel = false ) {
 	if ( ! current_user_can( 'manage_options' ) ) {
 		return;
 	}
@@ -319,13 +334,13 @@ function bw_screen_chat() {
 	}
 	$groups['General'] = $base['general_faq'];
 	?>
-	<div class="wrap bwa">
-		<h1>Chatbot answers</h1>
+	<div class="<?php echo $panel ? 'wrapin' : 'wrap bwa'; ?>">
+		<?php if ( ! $panel ) : ?><h1>Chatbot answers</h1><?php endif; ?>
 		<?php bw_admin_saved_notice(); ?>
 		<p>The chatbot only says what is written here. A question with no answer sends the visitor to the team. Write only what is true, and never promise rankings, sales or fixed delivery dates you cannot keep.</p>
 		<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
 			<input type="hidden" name="action" value="bw_save_chat">
-			<?php wp_nonce_field( 'bw_save_chat' ); ?>
+			<?php wp_nonce_field( 'bw_save_chat' ); bw_panel_back_field(); ?>
 
 			<?php foreach ( $groups as $title => $items ) : ?>
 				<div class="card"><h2><?php echo esc_html( $title ); ?></h2>
@@ -357,7 +372,7 @@ function bw_screen_chat() {
 				</div>
 				<p><button type="button" class="button" id="bw-add">Add another question</button></p>
 			</div>
-			<?php submit_button( 'Save answers' ); ?>
+			<p><button type="submit" class="button button-primary">Save answers</button></p>
 		</form>
 	</div>
 	<script>
