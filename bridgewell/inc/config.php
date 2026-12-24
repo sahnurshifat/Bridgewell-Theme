@@ -174,3 +174,11 @@ function bw_availability() {
 		'text'   => bw_site_opt( 'availability_text', $texts[ $status ] ),
 	);
 }
+
+/**
+ * Reading time in minutes for the current post.
+ */
+function bw_reading_time( $post_id = 0 ) {
+	$words = str_word_count( wp_strip_all_tags( get_post_field( 'post_content', $post_id ) ) );
+	return max( 1, (int) ceil( $words / 220 ) );
+}

@@ -1,6 +1,6 @@
 <?php
 /**
- * Fallback template: blog index, categories and search results.
+ * Blog index, categories and search results.
  *
  * @package Bridgewell
  */
@@ -11,31 +11,41 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 get_header();
 ?>
-<header class="page-head">
-	<div class="container container--narrow">
-		<h1><?php echo is_home() ? esc_html__( 'Blog', 'bridgewell' ) : esc_html( get_the_archive_title() ); ?></h1>
+<header class="pg-head">
+	<div class="container">
+		<h1><?php echo is_home() ? esc_html__( 'Notes from the studio.', 'bridgewell' ) : esc_html( get_the_archive_title() ); ?></h1>
+		<?php if ( is_home() ) : ?>
+			<p>Plain-English guides on websites, design and getting found online.</p>
+		<?php endif; ?>
 	</div>
 </header>
 
-<div class="container section section--tight">
-	<?php if ( have_posts() ) : ?>
-		<div class="cards">
+<section class="section">
+	<div class="container">
+	<div class="posts">
+		<?php if ( have_posts() ) : ?>
 			<?php while ( have_posts() ) : the_post(); ?>
-				<a <?php post_class( 'card' ); ?> href="<?php the_permalink(); ?>">
+				<a <?php post_class( 'posts__item' ); ?> href="<?php the_permalink(); ?>">
+					<span class="posts__meta">
+						<time datetime="<?php echo esc_attr( get_the_date( 'c' ) ); ?>"><?php echo esc_html( get_the_date() ); ?></time>
+						<span><?php echo esc_html( bw_reading_time() ); ?> min read</span>
+					</span>
+					<span class="posts__body">
+						<h2><?php the_title(); ?></h2>
+						<p><?php echo esc_html( wp_trim_words( get_the_excerpt(), 30 ) ); ?></p>
+						<span class="posts__more">Read the guide <?php echo bw_icon( 'arrow', 16 ); // phpcs:ignore WordPress.Security.EscapeOutput ?></span>
+					</span>
 					<?php if ( has_post_thumbnail() ) : ?>
-						<span class="card__thumb"><?php the_post_thumbnail( 'bw-card' ); ?></span>
+						<span class="posts__thumb"><?php the_post_thumbnail( 'bw-card' ); ?></span>
 					<?php endif; ?>
-					<span class="eyebrow"><?php echo esc_html( get_the_date() ); ?></span>
-					<h2 class="card__title"><?php the_title(); ?></h2>
-					<p class="card__text"><?php echo esc_html( wp_trim_words( get_the_excerpt(), 26 ) ); ?></p>
-					<span class="card__more">Read more <?php echo bw_icon( 'arrow', 16 ); // phpcs:ignore WordPress.Security.EscapeOutput ?></span>
 				</a>
 			<?php endwhile; ?>
-		</div>
-		<?php the_posts_pagination(); ?>
-	<?php else : ?>
-		<p><?php esc_html_e( 'Nothing here yet. Check back soon.', 'bridgewell' ); ?></p>
-	<?php endif; ?>
-</div>
+			<?php the_posts_pagination(); ?>
+		<?php else : ?>
+			<p><?php esc_html_e( 'Nothing here yet. Check back soon.', 'bridgewell' ); ?></p>
+		<?php endif; ?>
+	</div>
+	</div>
+</section>
 <?php
 get_footer();

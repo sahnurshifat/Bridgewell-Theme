@@ -1587,3 +1587,36 @@ form.qform:not(.is-stepped) [data-qnext], form.qform:not(.is-stepped) [data-qbac
 @keyframes bw-pulse { 70% { box-shadow: 0 0 0 8px rgba(46,229,157,0); } 100% { box-shadow: 0 0 0 0 rgba(46,229,157,0); } }
 .live-time { color: #9fb2e0; }
 @media (prefers-reduced-motion: reduce) { .avail__dot { animation: none; } }
+
+/* ===== Blog ===== */
+.posts { max-width: 52rem; }
+.posts__item { display: grid; grid-template-columns: 9.5rem minmax(0, 1fr) auto; gap: 8px 32px; padding: 32px 0; border-top: 1px solid var(--line); text-decoration: none; color: inherit; align-items: start; }
+.posts__item:last-of-type { border-bottom: 1px solid var(--line); }
+.posts__meta { display: grid; gap: 4px; color: var(--muted); font-size: .92rem; padding-top: .45rem; }
+.posts__body h2, .posts__body h3 { margin: 0 0 8px; font-size: clamp(1.35rem, 2.6vw, 1.85rem); letter-spacing: -.02em; color: var(--navy); transition: color .2s; }
+.posts__body p { margin: 0 0 12px; max-width: 36em; }
+.posts__more { display: inline-flex; align-items: center; gap: 6px; color: var(--blue); font-weight: 700; }
+.posts__item:hover h2, .posts__item:hover h3 { color: var(--blue); }
+.posts__thumb { width: 150px; }
+.posts__thumb img { display: block; width: 100%; height: auto; border-radius: 12px; }
+.post-head__meta { display: flex; gap: 16px; color: var(--muted); margin: 0 0 14px; }
+.post-head h1 { max-width: 20em; }
+.post-head__lead { font-size: 1.25rem; margin: 16px 0 0; max-width: 34em; }
+.post-head__by { margin: 18px 0 0; font-weight: 700; color: var(--navy); }
+.prose { max-width: 40rem; line-height: 1.75; }
+.prose p { margin: 0 0 1.1em; }
+.prose h2 { font-size: 1.6rem; margin: 1.9em 0 .5em; letter-spacing: -.02em; }
+.prose a { color: var(--blue); font-weight: 700; }
+.prose blockquote { margin: 1.5em 0; padding-left: 20px; border-left: 3px solid var(--cyan); color: var(--navy); font-size: 1.2rem; }
+.post-cta { margin: 24px 0 72px; padding: 32px; border-radius: 20px; background: var(--navy); color: #fff; max-width: 40rem; }
+.post-cta h2 { margin: 0 0 8px; color: #fff; font-size: 1.5rem; }
+.post-cta p { margin: 0 0 20px; color: #dbe6ff; }
+.post-more h2 { margin: 0 0 8px; font-size: 1.4rem; }
+.post-more .posts__item { padding: 20px 0; grid-template-columns: 9.5rem minmax(0, 1fr); }
+@media (max-width: 720px) {
+	.posts__item { grid-template-columns: minmax(0, 1fr); gap: 6px; padding: 24px 0; }
+	.posts__meta { grid-auto-flow: column; justify-content: start; gap: 14px; padding-top: 0; }
+	.posts__thumb { width: 100%; max-width: 320px; }
+	.post-cta { padding: 24px 20px; }
+	.post-more .posts__item { grid-template-columns: minmax(0, 1fr); }
+}
