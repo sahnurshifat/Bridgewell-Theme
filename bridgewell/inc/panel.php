@@ -479,3 +479,34 @@ function bw_panel_render() {
 	<?php
 	exit;
 }
+
+/* Keep the panel (and thank-you page) out of sitemaps and the site's own search. */
+function bw_hidden_page_ids() {
+	$ids = array();
+	foreach ( array( 'panel', 'thank-you' ) as $slug ) {
+		$p = get_page_by_path( $slug );
+		if ( $p ) {
+			$ids[] = (int) $p->ID;
+		}
+	}
+	return $ids;
+}
+add_filter(
+	'wp_sitemaps_posts_query_args',
+	function ( $args, $post_type ) {
+		if ( 'page' === $post_type ) {
+			$args['post__not_in'] = array_merge( isset( $args['post__not_in'] ) ? $args['post__not_in'] : array(), bw_hidden_page_ids() );
+		}
+		return $args;
+	},
+	10,
+	2
+);
+add_action(
+	'pre_get_posts',
+	function ( $q ) {
+		if ( ! is_admin() && $q->is_main_query() && $q->is_search() ) {
+			$q->set( 'post__not_in', array_merge( (array) $q->get( 'post__not_in' ), bw_hidden_page_ids() ) );
+		}
+	}
+);
