@@ -142,3 +142,6 @@ input[type=datetime-local] { width: 100%; font: inherit; padding: 9px 12px; bord
 .editor .wp-switch-editor { font: inherit; }
 .actions .button { flex: 1; text-align: center; }
 @media (max-width: 900px) { .editor { grid-template-columns: minmax(0, 1fr); } .editor__side { position: static; } }
+.thumbcell img { display: block; width: 72px; height: 48px; object-fit: cover; object-position: top; border-radius: 6px; border: 1px solid var(--line); }
+.mini { display: inline-block; margin: 0 2px 0 0; }
+.mini .button { padding: 4px 10px; }

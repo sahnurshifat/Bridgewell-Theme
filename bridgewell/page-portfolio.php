@@ -29,7 +29,7 @@ $projects = bw_projects();
 					<figure class="win<?php echo ! empty( $p['phone'] ) ? ' win--phone' : ''; ?>" data-i="<?php echo (int) $i; ?>" style="--c:<?php echo esc_attr( $p['color'] ); ?>">
 						<div class="win__bar" aria-hidden="true"><span></span><span></span><span></span><em><?php echo esc_html( $p['name'] ); ?></em></div>
 						<div class="win__shot">
-							<img src="<?php echo esc_url( BW_URI . '/assets/img/work/' . $p['slug'] . '.webp' ); ?>" alt="<?php echo esc_attr( $p['name'] . ': ' . $p['kind'] ); ?>" loading="<?php echo 0 === $i ? 'eager' : 'lazy'; ?>" decoding="async">
+							<img src="<?php echo esc_url( $p['img'] ); ?>" alt="<?php echo esc_attr( $p['name'] . ': ' . $p['kind'] ); ?>" loading="<?php echo 0 === $i ? 'eager' : 'lazy'; ?>" decoding="async">
 						</div>
 					</figure>
 				<?php endforeach; ?>
@@ -38,11 +38,11 @@ $projects = bw_projects();
 			<div class="pf__notes">
 				<?php foreach ( $projects as $i => $p ) : ?>
 					<article class="note<?php echo 0 === $i ? ' is-active' : ''; ?>" data-i="<?php echo (int) $i; ?>">
-						<p class="note__kind"><?php echo esc_html( $p['kind'] ); ?> &middot; demo build</p>
+						<p class="note__kind"><?php echo esc_html( $p['kind'] ); ?><?php echo ! empty( $p['demo'] ) ? ' &middot; demo build' : ''; ?></p>
 						<h2 class="note__name"><?php echo esc_html( $p['name'] ); ?></h2>
 						<p><?php echo esc_html( $p['text'] ); ?></p>
 						<p class="note__tech">Built with: <?php echo esc_html( $p['tech'] ); ?></p>
-						<a class="btn btn--primary btn--sm" href="<?php echo esc_url( $p['url'] ); ?>" target="_blank" rel="noopener">Open the demo <?php echo bw_icon( 'arrow', 16 ); // phpcs:ignore WordPress.Security.EscapeOutput ?></a>
+						<?php if ( $p['url'] ) : ?><a class="btn btn--primary btn--sm" href="<?php echo esc_url( $p['url'] ); ?>" target="_blank" rel="noopener">Open <?php echo ! empty( $p['demo'] ) ? 'the demo' : 'the project'; ?> <?php echo bw_icon( 'arrow', 16 ); // phpcs:ignore WordPress.Security.EscapeOutput ?></a><?php endif; ?>
 					</article>
 				<?php endforeach; ?>
 			</div>

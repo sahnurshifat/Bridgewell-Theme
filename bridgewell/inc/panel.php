@@ -142,10 +142,12 @@ function bw_panel_nav() {
 	$cur   = isset( $_GET['v'] ) ? sanitize_key( wp_unslash( $_GET['v'] ) ) : 'overview'; // phpcs:ignore WordPress.Security.NonceVerification
 	$cur   = ( 'lead' === $cur ) ? 'leads' : $cur;
 	$cur   = ( 'post' === $cur ) ? 'posts' : $cur;
+	$cur   = ( 'project' === $cur ) ? 'projects' : $cur;
 	$items = array(
 		'overview' => array( 'Overview', 'layout' ),
 		'leads'    => array( 'Leads', 'mail' ),
 		'posts'    => array( 'Posts', 'pencil' ),
+		'projects' => array( 'Portfolio', 'layout' ),
 		'pricing'  => array( 'Pricing', 'card' ),
 		'chat'     => array( 'Chatbot answers', 'chat' ),
 		'site'     => array( 'Site info', 'globe' ),
@@ -216,6 +218,7 @@ function bw_panel_screen_overview() {
 			</form>
 			<h2 class="mt">Quick links</h2>
 			<p class="links">
+				<a href="<?php echo esc_url( bw_panel_url( 'projects' ) ); ?>">Edit portfolio</a>
 				<a href="<?php echo esc_url( bw_panel_url( 'pricing' ) ); ?>">Change prices</a>
 				<a href="<?php echo esc_url( bw_panel_url( 'chat' ) ); ?>">Edit chatbot answers</a>
 				<a href="<?php echo esc_url( bw_panel_url( 'post' ) ); ?>">Write a blog post</a>
@@ -411,6 +414,8 @@ function bw_panel_render() {
 		'lead'     => 'Lead',
 		'posts'    => 'Posts',
 		'post'     => 'Write a post',
+		'projects' => 'Portfolio',
+		'project'  => 'Project',
 		'pricing'  => 'Pricing',
 		'chat'     => 'Chatbot answers',
 		'site'     => 'Site info',
@@ -468,6 +473,12 @@ function bw_panel_render() {
 							break;
 						case 'post':
 							bw_panel_screen_post();
+							break;
+						case 'projects':
+							bw_panel_screen_projects();
+							break;
+						case 'project':
+							bw_panel_screen_project();
 							break;
 						case 'pricing':
 							bw_screen_pricing( true );

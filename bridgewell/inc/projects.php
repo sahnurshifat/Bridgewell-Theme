@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-function bw_projects() {
+function bw_projects_default() {
 	return array(
 		array(
 			'slug'  => 'workerdocs',
@@ -67,4 +67,37 @@ function bw_projects() {
 			'tech'  => 'HTML, CSS, JavaScript',
 		),
 	);
+}
+
+
+/**
+ * Projects shown on the Portfolio page: the list saved in the panel, or the built-in demo builds.
+ * Each item gets 'img' (a ready image URL), 'demo' (bool) and 'phone' (bool).
+ */
+function bw_projects() {
+	$saved = get_option( 'bw_projects', array() );
+	$list  = ( is_array( $saved ) && $saved ) ? $saved : bw_projects_default();
+	$out   = array();
+	foreach ( $list as $p ) {
+		if ( empty( $p['name'] ) || empty( $p['slug'] ) ) {
+			continue;
+		}
+		$p = array_merge(
+			array(
+				'kind'  => '',
+				'url'   => '',
+				'color' => '#123B91',
+				'phone' => false,
+				'demo'  => true,
+				'text'  => '',
+				'tech'  => '',
+				'image' => 0,
+			),
+			$p
+		);
+		$img = ! empty( $p['image'] ) ? wp_get_attachment_image_url( (int) $p['image'], 'large' ) : '';
+		$p['img'] = $img ? $img : BW_URI . '/assets/img/work/' . $p['slug'] . '.webp';
+		$out[]    = $p;
+	}
+	return $out;
 }
