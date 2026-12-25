@@ -19,6 +19,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 <body <?php body_class(); ?>>
 <?php wp_body_open(); ?>
 <div class="loader" id="bw-loader" aria-hidden="true"><img alt="" width="480" height="270" decoding="async"></div>
+<script>(function(){try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('js-motion')}}catch(e){}})();</script>
 <script>(function(){try{if(sessionStorage.getItem('bwSeen')||matchMedia('(prefers-reduced-motion: reduce)').matches||document.body.classList.contains('home')===false){return}var d=document.documentElement;d.classList.add('bw-loading');document.querySelector('#bw-loader img').src='<?php echo esc_js( BW_URI . '/assets/img/loader.webp' ); ?>';window.bwLoadStart=Date.now()}catch(e){}})();</script>
 <a class="skip-link" href="#main"><?php esc_html_e( 'Skip to content', 'bridgewell' ); ?></a>
 

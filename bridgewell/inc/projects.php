@@ -92,11 +92,14 @@ function bw_projects() {
 				'text'  => '',
 				'tech'  => '',
 				'image' => 0,
+				'image_phone' => 0,
 			),
 			$p
 		);
 		$img = ! empty( $p['image'] ) ? wp_get_attachment_image_url( (int) $p['image'], 'large' ) : '';
 		$p['img'] = $img ? $img : BW_URI . '/assets/img/work/' . $p['slug'] . '.webp';
+		$ph       = ! empty( $p['image_phone'] ) ? wp_get_attachment_image_url( (int) $p['image_phone'], 'medium_large' ) : '';
+		$p['img_phone'] = $ph ? $ph : '';
 		$out[]    = $p;
 	}
 	return $out;

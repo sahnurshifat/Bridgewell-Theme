@@ -79,6 +79,22 @@ add_action(
 			}
 		}
 
+		if ( ! empty( $in['remove_image_phone'] ) ) {
+			$item['image_phone'] = 0;
+		}
+		if ( ! empty( $_FILES['image_phone']['name'] ) && empty( $_FILES['image_phone']['error'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification
+			$type = wp_check_filetype( sanitize_file_name( $_FILES['image_phone']['name'] ) ); // phpcs:ignore
+			if ( $type['ext'] && in_array( $type['ext'], array( 'jpg', 'jpeg', 'png', 'webp' ), true ) ) {
+				require_once ABSPATH . 'wp-admin/includes/file.php';
+				require_once ABSPATH . 'wp-admin/includes/image.php';
+				require_once ABSPATH . 'wp-admin/includes/media.php';
+				$att = media_handle_upload( 'image_phone', 0 );
+				if ( ! is_wp_error( $att ) ) {
+					$item['image_phone'] = (int) $att;
+				}
+			}
+		}
+
 		if ( $idx < 0 ) {
 			$list[] = $item;
 		} else {
@@ -230,6 +246,16 @@ function bw_panel_screen_project() {
 				<label for="image"><?php echo $cur ? 'Replace screenshot' : 'Upload screenshot'; ?></label>
 				<input type="file" id="image" name="image" accept="image/jpeg,image/png,image/webp">
 				<p class="hint">A browser screenshot, about 1600 x 1000. JPG, PNG or WebP.</p>
+			</div>
+			<div class="card">
+				<h2>Phone screenshot (optional)</h2>
+				<?php if ( $cur && ! empty( $cur['img_phone'] ) ) : ?>
+					<div class="thumb"><img src="<?php echo esc_url( $cur['img_phone'] ); ?>" alt="" style="max-width:120px"></div>
+					<label class="check"><input type="checkbox" name="remove_image_phone" value="1"> Remove phone image</label>
+				<?php endif; ?>
+				<label for="image_phone">Upload phone screenshot</label>
+				<input type="file" id="image_phone" name="image_phone" accept="image/jpeg,image/png,image/webp">
+				<p class="hint">If added, a small phone shows on top of the browser window on the Portfolio page. Use a tall screenshot, about 390 x 844.</p>
 			</div>
 			<div class="card">
 				<h2>Options</h2>

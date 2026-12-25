@@ -31,6 +31,9 @@ $projects = bw_projects();
 						<div class="win__shot">
 							<img src="<?php echo esc_url( $p['img'] ); ?>" alt="<?php echo esc_attr( $p['name'] . ': ' . $p['kind'] ); ?>" loading="<?php echo 0 === $i ? 'eager' : 'lazy'; ?>" decoding="async">
 						</div>
+						<?php if ( ! empty( $p['img_phone'] ) && empty( $p['phone'] ) ) : ?>
+							<div class="win__phone"><img src="<?php echo esc_url( $p['img_phone'] ); ?>" alt="<?php echo esc_attr( $p['name'] . ' on a phone' ); ?>" loading="lazy" decoding="async"></div>
+						<?php endif; ?>
 					</figure>
 				<?php endforeach; ?>
 			</div>

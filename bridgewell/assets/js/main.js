@@ -175,3 +175,33 @@
 	tick();
 	setInterval(tick, 30000);
 })();
+
+/* Portfolio: the front window tilts a little toward the pointer (mouse only). */
+(function () {
+	var desk = document.querySelector('.desk');
+	if (!desk || !window.matchMedia) { return; }
+	if (!matchMedia('(hover: hover) and (pointer: fine)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) { return; }
+	desk.addEventListener('pointermove', function (e) {
+		var r = desk.getBoundingClientRect();
+		var x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
+		desk.style.setProperty('--ry', (x * 8).toFixed(2) + 'deg');
+		desk.style.setProperty('--rx', (-y * 6).toFixed(2) + 'deg');
+	});
+	desk.addEventListener('pointerleave', function () {
+		desk.style.setProperty('--ry', '0deg');
+		desk.style.setProperty('--rx', '0deg');
+	});
+})();
+
+/* "How we work": the lines draw in once when the section scrolls into view. */
+(function () {
+	var steps = document.querySelector('.steps');
+	if (!steps) { return; }
+	if (!('IntersectionObserver' in window)) { steps.classList.add('is-in'); return; }
+	var io = new IntersectionObserver(function (entries) {
+		entries.forEach(function (en) {
+			if (en.isIntersecting) { steps.classList.add('is-in'); io.disconnect(); }
+		});
+	}, { threshold: 0.35 });
+	io.observe(steps);
+})();

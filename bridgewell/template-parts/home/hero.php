@@ -14,7 +14,15 @@ $bw = bw_contact();
 <section class="hero">
 	<div class="container hero__grid">
 		<div class="hero__copy">
-			<h1 class="hero__title">Websites that work as hard as you do.</h1>
+			<?php
+			$title = 'Websites that work as hard as you do.';
+			$words = explode( ' ', $title );
+			?>
+			<h1 class="hero__title" aria-label="<?php echo esc_attr( $title ); ?>">
+				<?php foreach ( $words as $i => $w ) : ?>
+					<span class="w" aria-hidden="true"><span class="w__in" style="--i:<?php echo (int) $i; ?>"><?php echo esc_html( $w ); ?></span></span>
+				<?php endforeach; ?>
+			</h1>
 			<p class="hero__lead">We design and build websites, brands and online growth for businesses around the world. Plain English, fair prices, work that holds up.</p>
 			<div class="hero__actions">
 				<a class="btn btn--primary" href="<?php echo esc_url( bw_url( 'get-a-quote' ) ); ?>">Get a free quote <?php echo bw_icon( 'arrow', 18 ); // phpcs:ignore WordPress.Security.EscapeOutput ?></a>

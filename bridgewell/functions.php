@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'BW_VERSION', '0.14.0' );
+define( 'BW_VERSION', '0.15.0' );
 define( 'BW_DIR', get_template_directory() );
 define( 'BW_URI', get_template_directory_uri() );
 
