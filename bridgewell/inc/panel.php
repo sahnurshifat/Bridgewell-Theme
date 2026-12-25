@@ -141,9 +141,11 @@ function bw_panel_badge( $status ) {
 function bw_panel_nav() {
 	$cur   = isset( $_GET['v'] ) ? sanitize_key( wp_unslash( $_GET['v'] ) ) : 'overview'; // phpcs:ignore WordPress.Security.NonceVerification
 	$cur   = ( 'lead' === $cur ) ? 'leads' : $cur;
+	$cur   = ( 'post' === $cur ) ? 'posts' : $cur;
 	$items = array(
 		'overview' => array( 'Overview', 'layout' ),
 		'leads'    => array( 'Leads', 'mail' ),
+		'posts'    => array( 'Posts', 'pencil' ),
 		'pricing'  => array( 'Pricing', 'card' ),
 		'chat'     => array( 'Chatbot answers', 'chat' ),
 		'site'     => array( 'Site info', 'globe' ),
@@ -157,7 +159,6 @@ function bw_panel_nav() {
 			esc_html( $it[0] )
 		);
 	}
-	printf( '<a class="nav__link" href="%s">%s<span>Posts</span></a>', esc_url( admin_url( 'edit.php' ) ), bw_icon( 'pencil', 20 ) ); // phpcs:ignore WordPress.Security.EscapeOutput
 }
 
 function bw_panel_screen_overview() {
@@ -217,7 +218,7 @@ function bw_panel_screen_overview() {
 			<p class="links">
 				<a href="<?php echo esc_url( bw_panel_url( 'pricing' ) ); ?>">Change prices</a>
 				<a href="<?php echo esc_url( bw_panel_url( 'chat' ) ); ?>">Edit chatbot answers</a>
-				<a href="<?php echo esc_url( admin_url( 'post-new.php' ) ); ?>">Write a blog post</a>
+				<a href="<?php echo esc_url( bw_panel_url( 'post' ) ); ?>">Write a blog post</a>
 				<a href="<?php echo esc_url( home_url( '/' ) ); ?>" target="_blank" rel="noopener">View website</a>
 			</p>
 		</section>
@@ -408,6 +409,8 @@ function bw_panel_render() {
 		'overview' => 'Overview',
 		'leads'    => 'Leads',
 		'lead'     => 'Lead',
+		'posts'    => 'Posts',
+		'post'     => 'Write a post',
 		'pricing'  => 'Pricing',
 		'chat'     => 'Chatbot answers',
 		'site'     => 'Site info',
@@ -424,6 +427,11 @@ function bw_panel_render() {
 	<title>Bridgewell panel</title>
 	<link rel="icon" href="<?php echo esc_url( BW_URI . '/assets/img/favicon-32.png' ); ?>">
 	<link rel="stylesheet" href="<?php echo esc_url( BW_URI . '/assets/css/panel.css?v=' . BW_VERSION ); ?>">
+	<?php if ( $can && 'post' === $v ) : ?>
+		<script>window.ajaxurl = <?php echo wp_json_encode( admin_url( 'admin-ajax.php' ) ); ?>;</script>
+		<?php wp_head(); ?>
+		<link rel="stylesheet" href="<?php echo esc_url( BW_URI . '/assets/css/panel.css?v=' . BW_VERSION ); ?>">
+	<?php endif; ?>
 </head>
 <body class="panel">
 	<?php if ( ! is_user_logged_in() ) : ?>
@@ -443,7 +451,7 @@ function bw_panel_render() {
 			<div class="main">
 				<header class="top">
 					<button type="button" class="top__menu" data-panel-menu aria-controls="side" aria-expanded="false">Menu</button>
-					<h1><?php echo esc_html( $titles[ $v ] ); ?></h1>
+					<h1><?php echo esc_html( 'post' === $v && ! empty( $_GET['id'] ) ? 'Edit post' : $titles[ $v ] ); // phpcs:ignore WordPress.Security.NonceVerification ?></h1>
 					<span class="top__user"><?php echo esc_html( wp_get_current_user()->display_name ); ?></span>
 				</header>
 				<main class="content bwa">
@@ -454,6 +462,12 @@ function bw_panel_render() {
 							break;
 						case 'lead':
 							bw_panel_screen_lead();
+							break;
+						case 'posts':
+							bw_panel_screen_posts();
+							break;
+						case 'post':
+							bw_panel_screen_post();
 							break;
 						case 'pricing':
 							bw_screen_pricing( true );
@@ -473,6 +487,9 @@ function bw_panel_render() {
 			</div>
 		</div>
 		<script src="<?php echo esc_url( BW_URI . '/assets/js/panel.js?v=' . BW_VERSION ); ?>" defer></script>
+		<?php if ( 'post' === $v ) : ?>
+			<?php wp_footer(); ?>
+		<?php endif; ?>
 	<?php endif; ?>
 </body>
 </html>
@@ -508,5 +525,28 @@ add_action(
 		if ( ! is_admin() && $q->is_main_query() && $q->is_search() ) {
 			$q->set( 'post__not_in', array_merge( (array) $q->get( 'post__not_in' ), bw_hidden_page_ids() ) );
 		}
+	}
+);
+
+/* The post editor loads WordPress's editor scripts, so keep the website's own CSS and JS out of that screen and hide the admin bar. */
+add_action(
+	'wp_enqueue_scripts',
+	function () {
+		if ( ! is_page( 'panel' ) ) {
+			return;
+		}
+		wp_dequeue_style( 'bridgewell' );
+		wp_dequeue_script( 'bridgewell' );
+		wp_dequeue_script( 'bridgewell-chat' );
+		wp_enqueue_style( 'dashicons' );
+		wp_enqueue_style( 'editor-buttons' );
+		wp_enqueue_style( 'media-views' );
+	},
+	999
+);
+add_filter(
+	'show_admin_bar',
+	function ( $show ) {
+		return is_page( 'panel' ) ? false : $show;
 	}
 );

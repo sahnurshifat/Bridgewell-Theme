@@ -123,3 +123,22 @@ input:focus, textarea:focus, select:focus { outline: none; border-color: var(--b
 	.top__user { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { .side { transition: none; } }
+
+/* Posts */
+.bar__right { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.nowrap { white-space: nowrap; }
+.editor { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 20px; align-items: start; }
+.editor__main .card, .editor__side .card { margin-bottom: 20px; }
+.editor__side { position: sticky; top: 88px; }
+.editor__delete { margin-top: 4px; }
+.check { display: flex; gap: 8px; align-items: center; font-weight: 400; margin: 6px 0; }
+.check input { width: auto; }
+.thumb img { max-width: 100%; height: auto; border-radius: 8px; display: block; margin-bottom: 8px; }
+input[type=file] { width: 100%; font: inherit; }
+input[type=datetime-local] { width: 100%; font: inherit; padding: 9px 12px; border: 1px solid #c4d0ea; border-radius: 8px; }
+.editor .wp-editor-container { border: 1px solid #c4d0ea; border-radius: 8px; overflow: hidden; }
+.editor .wp-editor-tabs { float: right; }
+.editor .button, .editor .wp-media-buttons .button { padding: 6px 12px; }
+.editor .wp-switch-editor { font: inherit; }
+.actions .button { flex: 1; text-align: center; }
+@media (max-width: 900px) { .editor { grid-template-columns: minmax(0, 1fr); } .editor__side { position: static; } }
