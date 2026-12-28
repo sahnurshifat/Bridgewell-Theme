@@ -63,6 +63,7 @@ $bw = bw_contact();
 				<li><a href="<?php echo esc_url( bw_url( 'privacy-policy' ) ); ?>">Privacy Policy</a></li>
 				<li><a href="<?php echo esc_url( bw_url( 'terms-of-service' ) ); ?>">Terms of Service</a></li>
 				<li><a href="<?php echo esc_url( bw_url( 'cookie-policy' ) ); ?>">Cookie Policy</a></li>
+				<?php bw_cookie_settings_link(); ?>
 			</ul>
 		</nav>
 	</div>

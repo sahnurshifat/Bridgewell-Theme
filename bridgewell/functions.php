@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'BW_VERSION', '0.16.0' );
+define( 'BW_VERSION', '0.17.0' );
 define( 'BW_DIR', get_template_directory() );
 define( 'BW_URI', get_template_directory_uri() );
 
@@ -21,6 +21,7 @@ require_once BW_DIR . '/inc/service-content.php';
 require_once BW_DIR . '/inc/service-art.php';
 require_once BW_DIR . '/inc/security.php';
 require_once BW_DIR . '/inc/seo.php';
+require_once BW_DIR . '/inc/consent.php';
 require_once BW_DIR . '/inc/leads.php';
 require_once BW_DIR . '/inc/faq-content.php';
 require_once BW_DIR . '/inc/legal-content.php';

@@ -49,7 +49,7 @@ function bw_legal_content( $slug ) {
 			'sections' => array(
 				array( 'What this site stores', array( 'We keep this to a minimum. At the moment the site uses only what it needs to work:', array( 'A short note in your browser session that remembers you have already seen the loading screen, so it does not repeat on every page.', 'A security token on our forms, which protects them from misuse.', 'Standard cookies set by WordPress if you log in. Visitors do not need to log in.' ) ) ),
 				array( 'Third parties', array( 'Our hosting and security providers, Hostinger and Cloudflare, may set technical cookies or process requests to keep the site fast and safe. Social links take you to other sites that have their own policies.' ) ),
-				array( 'Analytics and advertising', array( 'We do not currently run advertising cookies. If we add analytics later, we will update this page and ask for your consent where the law requires it.' ) ),
+				array( 'Analytics and advertising', function_exists( 'bw_ga4_id' ) && bw_ga4_id() ? array( 'We use Google Analytics to count visits and see which pages are useful. It only runs if you press Accept in the cookie banner, and it sets cookies that start with _ga. You can change your choice at any time with Cookie settings in the footer. We do not run advertising cookies.' ) : array( 'We do not currently run advertising cookies. If we add analytics later, we will update this page and ask for your consent where the law requires it.' ) ),
 				array( 'Your choices', array( 'You can clear or block cookies in your browser settings. The site still works, but the forms may need cookies enabled to send.' ) ),
 				array( 'Contact', array( 'Questions about this policy: ' . $email . '.' ) ),
 			),
