@@ -195,6 +195,11 @@ function bw_handle_lead() {
 		bw_lead_redirect( bw_url( 'thank-you' ) );
 	}
 
+	// Cloudflare Turnstile (quote and contact forms, only when keys are set in wp-config.php).
+	if ( 'chat' !== $form && function_exists( 'bw_turnstile_ok' ) && ! bw_turnstile_ok() ) {
+		bw_lead_redirect( $back, 'captcha' );
+	}
+
 	// Too fast to be a person.
 	$started = isset( $_POST['bw_t'] ) ? (int) $_POST['bw_t'] : 0;
 	if ( $started && ( time() - $started ) < 3 ) {
@@ -314,6 +319,7 @@ function bw_form_notice() {
 	$flag = isset( $_GET['bw'] ) ? sanitize_key( wp_unslash( $_GET['bw'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification
 	$msgs = array(
 		'error'   => 'Something is missing or looks wrong. Please check your name, email and message and try again.',
+		'captcha' => 'The security check did not finish. Please wait a moment and send it again, or message us on WhatsApp.',
 		'expired' => 'This page was open for too long. Please send it again.',
 		'slow'    => 'You have sent a few messages already. Please message us on WhatsApp instead.',
 	);
@@ -325,6 +331,9 @@ function bw_form_hidden_fields( $form ) {
 	echo '<input type="hidden" name="bw_form" value="' . esc_attr( $form ) . '">';
 	echo '<input type="hidden" name="bw_t" value="' . esc_attr( time() ) . '">';
 	wp_nonce_field( 'bw_lead', 'bw_nonce' );
+	if ( 'chat' !== $form && function_exists( 'bw_turnstile_widget' ) ) {
+		bw_turnstile_widget();
+	}
 	echo '<div class="hp" aria-hidden="true"><label>Leave this empty <input type="text" name="bw_website" tabindex="-1" autocomplete="off"></label></div>';
 }
 
