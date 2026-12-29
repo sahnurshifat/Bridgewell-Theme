@@ -80,6 +80,8 @@
 			i.classList.toggle('is-open', on);
 			i.querySelector('.acc__btn').setAttribute('aria-expanded', on ? 'true' : 'false');
 		});
+		var art = item.querySelector('.svc-art');
+		if (art) { art.classList.remove('svc-art'); void art.offsetWidth; art.classList.add('svc-art'); }
 	}
 	items.forEach(function (item) {
 		item.querySelector('.acc__btn').addEventListener('click', function () { open(item); });
@@ -193,15 +195,31 @@
 	});
 })();
 
-/* "How we work": the lines draw in once when the section scrolls into view. */
+/* One-time reveals: the process line, the closing "bridge" drawing. */
 (function () {
-	var steps = document.querySelector('.steps');
-	if (!steps) { return; }
-	if (!('IntersectionObserver' in window)) { steps.classList.add('is-in'); return; }
+	var els = document.querySelectorAll('[data-trk], [data-lets]');
+	if (!els.length) { return; }
+	if (!('IntersectionObserver' in window)) { els.forEach(function (e) { e.classList.add('is-in'); }); return; }
 	var io = new IntersectionObserver(function (entries) {
 		entries.forEach(function (en) {
-			if (en.isIntersecting) { steps.classList.add('is-in'); io.disconnect(); }
+			if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); }
 		});
 	}, { threshold: 0.35 });
-	io.observe(steps);
+	els.forEach(function (e) { io.observe(e); });
+})();
+
+/* The ribbon drifts a little as the page scrolls. */
+(function () {
+	var el = document.querySelector('[data-parallax]');
+	if (!el || !window.matchMedia || matchMedia('(prefers-reduced-motion: reduce)').matches) { return; }
+	var ticking = false;
+	function update() {
+		ticking = false;
+		var r = el.parentNode.getBoundingClientRect(), vh = window.innerHeight;
+		if (r.bottom < 0 || r.top > vh) { return; }
+		var p = (r.top + r.height / 2 - vh / 2) / vh;
+		el.style.transform = 'translateY(' + (p * -60).toFixed(1) + 'px)';
+	}
+	window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+	update();
 })();

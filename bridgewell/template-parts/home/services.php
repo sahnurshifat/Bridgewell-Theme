@@ -1,6 +1,6 @@
 <?php
 /**
- * Homepage services: an accordion where one service opens at a time.
+ * Homepage services: a colourful accordion. The open panel plays that service's little animation.
  *
  * @package Bridgewell
  */
@@ -18,7 +18,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 		<div class="acc" data-acc>
 			<?php foreach ( bw_services() as $i => $service ) : ?>
-				<div class="acc__item<?php echo 0 === $i ? ' is-open' : ''; ?>">
+				<div class="acc__item acc__item--<?php echo (int) ( $i + 1 ); ?><?php echo 0 === $i ? ' is-open' : ''; ?>">
 					<h3 class="acc__head">
 						<button type="button" class="acc__btn" aria-expanded="<?php echo 0 === $i ? 'true' : 'false'; ?>" aria-controls="acc-<?php echo (int) $i; ?>">
 							<span class="acc__icon"><?php echo bw_service_icon( $service['slug'] ); // phpcs:ignore WordPress.Security.EscapeOutput ?></span>
@@ -29,8 +29,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 						<div class="acc__inner">
 							<p class="acc__big"><?php echo esc_html( $service['title'] ); ?></p>
 							<p class="acc__text"><?php echo esc_html( $service['desc'] ); ?></p>
-							<a class="btn btn--primary btn--sm" href="<?php echo esc_url( bw_url( 'services/' . $service['slug'] ) ); ?>">See details <?php echo bw_icon( 'arrow', 16 ); // phpcs:ignore WordPress.Security.EscapeOutput ?></a>
+							<a class="btn btn--white btn--sm" href="<?php echo esc_url( bw_url( 'services/' . $service['slug'] ) ); ?>">See details <?php echo bw_icon( 'arrow', 16 ); // phpcs:ignore WordPress.Security.EscapeOutput ?></a>
 						</div>
+						<div class="acc__art" aria-hidden="true"><div class="svc-art"><?php echo bw_service_art( $service['slug'] ); // phpcs:ignore WordPress.Security.EscapeOutput ?></div></div>
 					</div>
 				</div>
 			<?php endforeach; ?>

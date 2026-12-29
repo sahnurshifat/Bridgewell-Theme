@@ -196,7 +196,7 @@ function bw_screen_site( $panel = false ) {
 	<div class="<?php echo $panel ? 'wrapin' : 'wrap bwa'; ?>">
 		<?php if ( ! $panel ) : ?><h1>Site info</h1><?php endif; ?>
 		<?php bw_admin_saved_notice(); ?>
-		<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
+		<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" enctype="multipart/form-data">
 			<input type="hidden" name="action" value="bw_save_site">
 			<?php wp_nonce_field( 'bw_save_site' ); bw_panel_back_field(); ?>
 
@@ -223,6 +223,17 @@ function bw_screen_site( $panel = false ) {
 					<div><label for="bw_rt">Reply time (for the chatbot)</label><input type="text" id="bw_rt" name="response_time" value="<?php echo esc_attr( $g( 'response_time' ) ); ?>" placeholder="e.g. Within one working day"></div>
 				</div>
 				<p class="hint">If you leave working hours and reply time empty, the chatbot says the team will confirm. Only write what is true.</p>
+			</div>
+
+			<div class="card"><h2>About photo</h2>
+				<?php $ap = (int) $g( 'about_photo', 0 ); $apu = $ap ? wp_get_attachment_image_url( $ap, 'medium' ) : ''; ?>
+				<?php if ( $apu ) : ?>
+					<div class="thumb"><img src="<?php echo esc_url( $apu ); ?>" alt="" style="max-width:220px;height:auto;border-radius:10px"></div>
+					<label class="check"><input type="checkbox" name="remove_about_photo" value="1"> Go back to the default photo</label>
+				<?php endif; ?>
+				<label for="bw_about_photo">Upload a new photo</label>
+				<input type="file" id="bw_about_photo" name="about_photo" accept="image/jpeg,image/png,image/webp">
+				<p class="hint">Shown on the home page and the About page. A landscape photo, about 1400 x 1000, works best. JPG, PNG or WebP.</p>
 			</div>
 
 			<div class="card"><h2>Social links</h2>
@@ -254,6 +265,20 @@ add_action(
 		);
 		foreach ( array( 'facebook', 'instagram', 'x', 'linkedin' ) as $k ) {
 			$out[ $k ] = isset( $in[ $k ] ) ? esc_url_raw( $in[ $k ] ) : '';
+		}
+		$old = get_option( 'bw_site', array() );
+		$out['about_photo'] = ( is_array( $old ) && ! empty( $old['about_photo'] ) && empty( $in['remove_about_photo'] ) ) ? (int) $old['about_photo'] : 0;
+		if ( ! empty( $_FILES['about_photo']['name'] ) && empty( $_FILES['about_photo']['error'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification
+			$type = wp_check_filetype( sanitize_file_name( $_FILES['about_photo']['name'] ) ); // phpcs:ignore
+			if ( $type['ext'] && in_array( $type['ext'], array( 'jpg', 'jpeg', 'png', 'webp' ), true ) ) {
+				require_once ABSPATH . 'wp-admin/includes/file.php';
+				require_once ABSPATH . 'wp-admin/includes/image.php';
+				require_once ABSPATH . 'wp-admin/includes/media.php';
+				$att = media_handle_upload( 'about_photo', 0 );
+				if ( ! is_wp_error( $att ) ) {
+					$out['about_photo'] = (int) $att;
+				}
+			}
 		}
 		update_option( 'bw_site', $out );
 		bw_admin_back( 'bridgewell' );

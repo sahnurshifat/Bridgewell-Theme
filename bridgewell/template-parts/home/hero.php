@@ -12,6 +12,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 $bw = bw_contact();
 ?>
 <section class="hero">
+	<span class="hero__blob hero__blob--a" aria-hidden="true"></span><span class="hero__blob hero__blob--b" aria-hidden="true"></span>
 	<div class="container hero__grid">
 		<div class="hero__copy">
 			<?php
@@ -20,7 +21,7 @@ $bw = bw_contact();
 			?>
 			<h1 class="hero__title" aria-label="<?php echo esc_attr( $title ); ?>">
 				<?php foreach ( $words as $i => $w ) : ?>
-					<span class="w" aria-hidden="true"><span class="w__in" style="--i:<?php echo (int) $i; ?>"><?php echo esc_html( $w ); ?></span></span>
+					<span class="w<?php echo $i >= count( $words ) - 2 ? ' w--blue' : ''; ?>" aria-hidden="true"><span class="w__in" style="--i:<?php echo (int) $i; ?>"><?php echo esc_html( $w ); ?></span></span>
 				<?php endforeach; ?>
 			</h1>
 			<p class="hero__lead">We design and build websites, brands and online growth for businesses around the world. Plain English, fair prices, work that holds up.</p>
