@@ -1,6 +1,6 @@
 <?php
 /**
- * A small, honest invitation to review us on Trustpilot. No rating is shown until there are real reviews.
+ * Invitation to review us on Trustpilot. No rating is shown until there are real reviews.
  *
  * @package Bridgewell
  */
@@ -15,9 +15,18 @@ if ( ! $tp ) {
 }
 ?>
 <section class="trust" aria-label="Reviews">
-	<div class="container trust__inner">
-		<p class="trust__note">Worked with us? Tell the next business how it really went.</p>
-		<svg class="trust__arrow" viewBox="0 0 120 50" aria-hidden="true"><path d="M4 8 C 40 -4, 82 6, 100 36" fill="none" stroke="#1d5cff" stroke-width="2.5" stroke-linecap="round"/><path d="M88 34 L101 38 L103 24" fill="none" stroke="#1d5cff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-		<a class="trust__btn" href="<?php echo esc_url( $tp['evaluate'] ); ?>" target="_blank" rel="noopener"><?php echo bw_trustpilot_star( 22 ); // phpcs:ignore WordPress.Security.EscapeOutput ?> Write a review on Trustpilot</a>
+	<div class="container">
+		<div class="trust__card">
+			<div class="trust__copy">
+				<h2 class="trust__title">Loved working with us?</h2>
+				<p class="trust__sub">Share your experience on Trustpilot.</p>
+			</div>
+			<a class="trust__brand" href="<?php echo esc_url( $tp['profile'] ); ?>" target="_blank" rel="noopener" aria-label="Bridgewell Digital on Trustpilot">
+				<?php echo bw_trustpilot_star( 40 ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
+				<span class="trust__word">Trustpilot</span>
+			</a>
+			<span class="trust__rule" aria-hidden="true"></span>
+			<a class="btn btn--primary trust__btn" href="<?php echo esc_url( $tp['evaluate'] ); ?>" target="_blank" rel="noopener">Leave us a review</a>
+		</div>
 	</div>
 </section>
