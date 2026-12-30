@@ -1865,3 +1865,17 @@ html.bw-loading .hero__title .w__in { animation-play-state: paused; }
 .footer-bottom { position: relative; z-index: 1; background: linear-gradient(180deg, rgba(5,19,54,0), var(--navy) 55%); }
 @media (max-width: 700px) { .fbridge { height: 80px; } .fmark { font-size: 20vw; margin-bottom: -.3em; } }
 @media (prefers-reduced-motion: reduce) { .fbridge__car { display: none; } }
+
+/* Trustpilot: an invitation, not a rating */
+.trust { padding: 0 0 36px; }
+.trust__inner { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 6px 14px; }
+.trust__note { margin: 0; font-family: var(--font-hand); font-size: 2rem; line-height: 1.1; color: var(--navy); }
+.trust__arrow { width: 96px; height: 40px; flex: 0 0 auto; transform: translateY(4px); }
+.js-motion .trust__arrow path { stroke-dasharray: 160; stroke-dashoffset: 0; animation: bw-draw 1.6s ease .2s backwards; }
+@keyframes bw-draw { from { stroke-dashoffset: 160; } }
+.trust__btn { display: inline-flex; align-items: center; gap: 10px; padding: 12px 20px; border-radius: 999px; background: #fff; border: 2px solid #00b67a; color: var(--navy); font-family: var(--font-head); font-weight: 700; font-size: .95rem; text-decoration: none; transition: background .2s ease, transform .2s ease; }
+.trust__btn:hover { background: #e8faf3; transform: translateY(-2px); }
+.tp-pill { display: inline-flex; align-items: center; gap: 8px; margin-top: 16px; padding: 7px 14px; border: 1px solid rgba(255,255,255,.22); border-radius: 999px; font-size: .88rem; color: #dbe5ff; text-decoration: none; }
+.tp-pill:hover { border-color: #00b67a; color: #fff; text-decoration: none; }
+@media (max-width: 700px) { .trust__inner { flex-direction: column; text-align: center; } .trust__arrow { transform: none; height: 34px; } .trust__note { font-size: 1.7rem; } }
+@media (prefers-reduced-motion: reduce) { .trust__arrow path { animation: none !important; } }

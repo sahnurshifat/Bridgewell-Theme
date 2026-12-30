@@ -24,3 +24,20 @@ function bw_tools() {
 		array( 'name' => 'Rank Math', 'color' => '#4E46DC', 'badge' => 'RM' ),
 	);
 }
+
+/** Trustpilot profile. Editable in Bridgewell > Site info; clear the field to hide every Trustpilot link. */
+function bw_trustpilot() {
+	$o   = get_option( 'bw_site', array() );
+	$url = ( is_array( $o ) && array_key_exists( 'trustpilot', $o ) ) ? (string) $o['trustpilot'] : 'https://www.trustpilot.com/review/bridgewelldigital.com';
+	if ( '' === $url ) {
+		return array();
+	}
+	return array(
+		'profile'  => $url,
+		'evaluate' => str_replace( '/review/', '/evaluate/', $url ),
+	);
+}
+
+function bw_trustpilot_star( $size = 20 ) {
+	return '<svg class="tp-star" viewBox="0 0 24 24" width="' . (int) $size . '" height="' . (int) $size . '" aria-hidden="true" focusable="false"><path fill="#00B67A" d="M17.227 16.67l2.19 6.742-7.413-5.388 5.223-1.354zM24 9.31h-9.165L12.005.589l-2.84 8.723L0 9.3l7.422 5.397-2.84 8.714 7.422-5.388 4.583-3.326L24 9.311z"/></svg>';
+}

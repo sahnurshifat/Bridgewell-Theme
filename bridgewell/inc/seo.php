@@ -114,6 +114,10 @@ add_action(
 				$same[] = $l['url'];
 			}
 		}
+		$tp = function_exists( 'bw_trustpilot' ) ? bw_trustpilot() : array();
+		if ( $tp ) {
+			$same[] = $tp['profile'];
+		}
 		$data = array(
 			'@context' => 'https://schema.org',
 			'@graph'   => array(

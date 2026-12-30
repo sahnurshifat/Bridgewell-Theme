@@ -241,6 +241,8 @@ function bw_screen_site( $panel = false ) {
 					<?php foreach ( array( 'facebook' => 'Facebook', 'instagram' => 'Instagram', 'x' => 'X', 'linkedin' => 'LinkedIn' ) as $k => $l ) : ?>
 						<div><label for="bw_s_<?php echo esc_attr( $k ); ?>"><?php echo esc_html( $l ); ?> link</label><input type="url" id="bw_s_<?php echo esc_attr( $k ); ?>" name="<?php echo esc_attr( $k ); ?>" value="<?php echo esc_attr( $g( $k ) ); ?>" placeholder="<?php echo esc_attr( bw_default_social( $k ) ? bw_default_social( $k ) : 'https://' ); ?>"></div>
 					<?php endforeach; ?>
+					<?php $tp = bw_trustpilot(); ?>
+					<div><label for="bw_s_trustpilot">Trustpilot profile link</label><input type="url" id="bw_s_trustpilot" name="trustpilot" value="<?php echo esc_attr( $tp ? $tp['profile'] : '' ); ?>" placeholder="https://www.trustpilot.com/review/yourdomain.com"><p class="hint">Leave empty to hide every Trustpilot link on the site.</p></div>
 				</div>
 			</div>
 			<p><button type="submit" class="button button-primary">Save site info</button></p>
@@ -266,6 +268,7 @@ add_action(
 		foreach ( array( 'facebook', 'instagram', 'x', 'linkedin' ) as $k ) {
 			$out[ $k ] = isset( $in[ $k ] ) ? esc_url_raw( $in[ $k ] ) : '';
 		}
+		$out['trustpilot'] = isset( $in['trustpilot'] ) ? esc_url_raw( $in['trustpilot'] ) : '';
 		$old = get_option( 'bw_site', array() );
 		$out['about_photo'] = ( is_array( $old ) && ! empty( $old['about_photo'] ) && empty( $in['remove_about_photo'] ) ) ? (int) $old['about_photo'] : 0;
 		if ( ! empty( $_FILES['about_photo']['name'] ) && empty( $_FILES['about_photo']['error'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification

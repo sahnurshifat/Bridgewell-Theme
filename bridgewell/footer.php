@@ -43,6 +43,10 @@ $bw = bw_contact();
 					<li><a href="<?php echo esc_url( $link['url'] ); ?>" aria-label="<?php echo esc_attr( $link['label'] ); ?>"<?php echo 'whatsapp' === $key ? '' : ' rel="noopener" target="_blank"'; ?>><?php echo bw_social_icon( $key ); // phpcs:ignore WordPress.Security.EscapeOutput ?></a></li>
 				<?php endforeach; ?>
 			</ul>
+			<?php $tp = bw_trustpilot(); ?>
+			<?php if ( $tp ) : ?>
+				<a class="tp-pill" href="<?php echo esc_url( $tp['profile'] ); ?>" target="_blank" rel="noopener"><?php echo bw_trustpilot_star( 18 ); // phpcs:ignore WordPress.Security.EscapeOutput ?> Trustpilot</a>
+			<?php endif; ?>
 		</div>
 
 		<nav class="footer-col" aria-label="<?php esc_attr_e( 'Services', 'bridgewell' ); ?>">
