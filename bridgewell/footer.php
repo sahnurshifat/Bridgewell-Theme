@@ -14,6 +14,15 @@ $bw = bw_contact();
 </main>
 
 <footer class="site-footer">
+	<div class="fbridge" aria-hidden="true" data-reveal>
+		<svg viewBox="0 0 1200 140" preserveAspectRatio="none">
+			<path class="fbridge__cable" d="M0 116 Q 140 110 300 24 Q 600 150 900 24 Q 1060 110 1200 116"/>
+			<path class="fbridge__hang" d="M47 112 V120 M96 103 V120 M145 90 V120 M196 72 V120 M247 50 V120 M350 43 V120 M400 59 V120 M450 71 V120 M500 80 V120 M550 85 V120 M600 87 V120 M650 85 V120 M700 80 V120 M750 71 V120 M800 59 V120 M850 43 V120 M953 50 V120 M1004 72 V120 M1055 90 V120 M1104 103 V120 M1153 112 V120"/>
+			<path class="fbridge__tower" d="M297 20 V120 M303 20 V120 M897 20 V120 M903 20 V120"/>
+			<path class="fbridge__deck" d="M0 120 H1200"/>
+		</svg>
+		<span class="fbridge__car"></span>
+	</div>
 	<div class="container footer-grid">
 		<div class="footer-brand">
 			<a href="<?php echo esc_url( home_url( '/' ) ); ?>">
@@ -67,6 +76,8 @@ $bw = bw_contact();
 			</ul>
 		</nav>
 	</div>
+
+	<div class="fmark" aria-hidden="true">Bridgewell</div>
 
 	<div class="footer-bottom">
 		<div class="container footer-bottom__inner">

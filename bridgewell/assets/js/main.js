@@ -197,7 +197,7 @@
 
 /* One-time reveals: the process line, the closing "bridge" drawing. */
 (function () {
-	var els = document.querySelectorAll('[data-trk], [data-lets]');
+	var els = document.querySelectorAll('[data-trk], [data-lets], [data-reveal]');
 	if (!els.length) { return; }
 	if (!('IntersectionObserver' in window)) { els.forEach(function (e) { e.classList.add('is-in'); }); return; }
 	var io = new IntersectionObserver(function (entries) {

@@ -28,10 +28,19 @@ if ( ! defined( 'ABSPATH' ) ) {
 <section class="tools" aria-label="Tools we build with">
 	<p class="tools__label">The tools we build with</p>
 	<div class="tools__track">
-		<ul class="tools__list">
-			<?php foreach ( array( 'WordPress', 'Figma', 'Cloudflare', 'Rank Math', 'Search Console', 'Google Analytics', 'Canva', 'Illustrator', 'Photoshop', 'Meta Business Suite' ) as $tool ) : ?>
-				<li><?php echo esc_html( $tool ); ?></li>
-			<?php endforeach; ?>
-		</ul>
+		<?php for ( $dup = 0; $dup < 2; $dup++ ) : ?>
+			<ul class="tools__list"<?php echo $dup ? ' aria-hidden="true"' : ''; ?>>
+				<?php foreach ( bw_tools() as $tool ) : ?>
+					<li class="tool" style="--c:<?php echo esc_attr( $tool['color'] ); ?>">
+						<?php if ( ! empty( $tool['path'] ) ) : ?>
+							<svg class="tool__logo" viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path fill="currentColor" d="<?php echo esc_attr( $tool['path'] ); ?>"/></svg>
+						<?php else : ?>
+							<span class="tool__badge" aria-hidden="true"><?php echo esc_html( $tool['badge'] ); ?></span>
+						<?php endif; ?>
+						<span class="tool__name"><?php echo esc_html( $tool['name'] ); ?></span>
+					</li>
+				<?php endforeach; ?>
+			</ul>
+		<?php endfor; ?>
 	</div>
 </section>
