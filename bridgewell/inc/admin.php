@@ -225,6 +225,14 @@ function bw_screen_site( $panel = false ) {
 				<p class="hint">If you leave working hours and reply time empty, the chatbot says the team will confirm. Only write what is true.</p>
 			</div>
 
+			<div class="card"><h2>Automatic thank-you email</h2>
+				<?php $ar = get_option( 'bw_site', array() ); $ar_on = ! ( is_array( $ar ) && array_key_exists( 'auto_reply', $ar ) && ! $ar['auto_reply'] ); ?>
+				<label class="check"><input type="checkbox" name="auto_reply" value="1" <?php checked( $ar_on ); ?>> Send a thank-you email to people who use the quote, contact or chat form</label>
+				<label for="bw_arn">Extra line to add (optional)</label>
+				<textarea id="bw_arn" name="auto_reply_note" rows="3" maxlength="400" placeholder="e.g. While you wait, you can look at our portfolio."><?php echo esc_textarea( $g( 'auto_reply_note' ) ); ?></textarea>
+				<p class="hint">The email says we have their message and when to expect a reply (it uses the "Reply time" above). It never repeats what they typed.</p>
+			</div>
+
 			<div class="card"><h2>About photo</h2>
 				<?php $ap = (int) $g( 'about_photo', 0 ); $apu = $ap ? wp_get_attachment_image_url( $ap, 'medium' ) : ''; ?>
 				<?php if ( $apu ) : ?>
@@ -268,6 +276,8 @@ add_action(
 		foreach ( array( 'facebook', 'instagram', 'x', 'linkedin' ) as $k ) {
 			$out[ $k ] = isset( $in[ $k ] ) ? esc_url_raw( $in[ $k ] ) : '';
 		}
+		$out['auto_reply']      = ! empty( $in['auto_reply'] ) ? 1 : 0;
+		$out['auto_reply_note'] = isset( $in['auto_reply_note'] ) ? mb_substr( sanitize_textarea_field( $in['auto_reply_note'] ), 0, 400 ) : '';
 		$out['trustpilot'] = isset( $in['trustpilot'] ) ? esc_url_raw( $in['trustpilot'] ) : '';
 		$old = get_option( 'bw_site', array() );
 		$out['about_photo'] = ( is_array( $old ) && ! empty( $old['about_photo'] ) && empty( $in['remove_about_photo'] ) ) ? (int) $old['about_photo'] : 0;

@@ -268,7 +268,57 @@ function bw_handle_lead() {
 	$headers = array( 'Reply-To: ' . $name . ' <' . $email . '>' );
 	wp_mail( $to, wp_specialchars_decode( $subject ), $body, $headers );
 
+	bw_lead_autoreply( $name, $email, $service );
+
 	bw_lead_redirect( bw_url( 'thank-you' ) );
+}
+
+/**
+ * Automatic "thanks, we got it" email to the person who wrote to us.
+ * On by default. Turn it off or add a line of your own in Bridgewell > Site info.
+ * It never repeats what the visitor typed, so the form cannot be used to send text to other people.
+ */
+function bw_lead_autoreply( $name, $email, $service ) {
+	$o = get_option( 'bw_site', array() );
+	if ( is_array( $o ) && array_key_exists( 'auto_reply', $o ) && ! $o['auto_reply'] ) {
+		return;
+	}
+	$c = bw_contact();
+	if ( ! is_email( $email ) || strtolower( $email ) === strtolower( $c['email'] ) ) {
+		return;
+	}
+	$first = trim( strtok( $name, ' ' ) );
+	$first = $first ? $first : 'there';
+	$when  = bw_site_opt( 'response_time', '' );
+	$when  = $when ? $when : 'as soon as we can';
+	$extra = bw_site_opt( 'auto_reply_note', '' );
+
+	$subject = 'Thanks for reaching out to Bridgewell Digital';
+	$lines   = array(
+		'Hi ' . $first . ',',
+		'Thank you for getting in touch. We have your message' . ( $service ? ' about ' . $service : '' ) . ' and a real person (not a robot) will read it and reply ' . $when . '.',
+	);
+	if ( $extra ) {
+		$lines[] = $extra;
+	}
+	$lines[] = 'If it is urgent, message us on WhatsApp: ' . $c['whatsapp_display'] . ' (' . $c['whatsapp_url'] . ')';
+	$lines[] = 'Talk soon,';
+	$lines[] = 'Shanur Alam Shifat' . "\n" . 'Founder, Bridgewell Digital' . "\n" . home_url( '/' );
+	$lines[] = 'You are receiving this because this email address was used on a form at ' . home_url( '/' ) . '. If that was not you, you can ignore this email.';
+
+	$html = '<div style="font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.6;color:#051336;max-width:560px">';
+	foreach ( $lines as $i => $l ) {
+		$small = ( $i === count( $lines ) - 1 );
+		$html .= '<p style="margin:0 0 14px;' . ( $small ? 'font-size:12px;color:#6b7694;' : '' ) . '">' . nl2br( esc_html( $l ) ) . '</p>';
+	}
+	$html .= '</div>';
+
+	$h = array(
+		'Content-Type: text/html; charset=UTF-8',
+		'Reply-To: Bridgewell Digital <' . $c['email'] . '>',
+		'Auto-Submitted: auto-replied',
+	);
+	wp_mail( $email, $subject, $html, $h );
 }
 
 /* ---------- Mail: from our own address, optional SMTP via wp-config.php ---------- */
