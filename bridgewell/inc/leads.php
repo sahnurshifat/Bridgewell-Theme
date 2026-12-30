@@ -290,28 +290,13 @@ function bw_lead_autoreply( $name, $email, $service ) {
 	$first = trim( strtok( $name, ' ' ) );
 	$first = $first ? $first : 'there';
 	$when  = bw_site_opt( 'response_time', '' );
-	$when  = $when ? $when : 'as soon as we can';
+	$when  = $when ? lcfirst( $when ) : 'as soon as we can';
 	$extra = bw_site_opt( 'auto_reply_note', '' );
 
 	$subject = 'Thanks for reaching out to Bridgewell Digital';
-	$lines   = array(
-		'Hi ' . $first . ',',
-		'Thank you for getting in touch. We have your message' . ( $service ? ' about ' . $service : '' ) . ' and a real person (not a robot) will read it and reply ' . $when . '.',
-	);
-	if ( $extra ) {
-		$lines[] = $extra;
-	}
-	$lines[] = 'If it is urgent, message us on WhatsApp: ' . $c['whatsapp_display'] . ' (' . $c['whatsapp_url'] . ')';
-	$lines[] = 'Talk soon,';
-	$lines[] = 'Shanur Alam Shifat' . "\n" . 'Founder, Bridgewell Digital' . "\n" . home_url( '/' );
-	$lines[] = 'You are receiving this because this email address was used on a form at ' . home_url( '/' ) . '. If that was not you, you can ignore this email.';
-
-	$html = '<div style="font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.6;color:#051336;max-width:560px">';
-	foreach ( $lines as $i => $l ) {
-		$small = ( $i === count( $lines ) - 1 );
-		$html .= '<p style="margin:0 0 14px;' . ( $small ? 'font-size:12px;color:#6b7694;' : '' ) . '">' . nl2br( esc_html( $l ) ) . '</p>';
-	}
-	$html .= '</div>';
+	$mail    = bw_email_thanks( array( 'first' => $first, 'service' => $service, 'when' => $when, 'extra' => $extra ) );
+	$html    = $mail['html'];
+	$GLOBALS['bw_mail_alt'] = $mail['text'];
 
 	$h = array(
 		'Content-Type: text/html; charset=UTF-8',
@@ -319,7 +304,18 @@ function bw_lead_autoreply( $name, $email, $service ) {
 		'Auto-Submitted: auto-replied',
 	);
 	wp_mail( $email, $subject, $html, $h );
+	unset( $GLOBALS['bw_mail_alt'] );
 }
+
+// Plain-text twin of the HTML email: helps spam filters and people whose app shows text only.
+add_action(
+	'phpmailer_init',
+	function ( $mailer ) {
+		if ( ! empty( $GLOBALS['bw_mail_alt'] ) ) {
+			$mailer->AltBody = $GLOBALS['bw_mail_alt']; // phpcs:ignore WordPress.NamingConventions.ValidVariableName
+		}
+	}
+);
 
 /* ---------- Mail: from our own address, optional SMTP via wp-config.php ---------- */
 
