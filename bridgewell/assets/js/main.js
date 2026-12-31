@@ -223,3 +223,18 @@
 	window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
 	update();
 })();
+
+/* Videos only run while you can see them: saves data, battery and CPU. */
+(function () {
+	var vids = document.querySelectorAll('video[data-vplay]');
+	if (!vids.length) { return; }
+	var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+	if (still || !('IntersectionObserver' in window)) { vids.forEach(function (v) { v.removeAttribute('autoplay'); v.pause(); }); return; }
+	var io = new IntersectionObserver(function (entries) {
+		entries.forEach(function (en) {
+			var v = en.target;
+			if (en.isIntersecting) { var p = v.play(); if (p && p.catch) { p.catch(function () {}); } } else { v.pause(); }
+		});
+	}, { rootMargin: '120px' });
+	vids.forEach(function (v) { io.observe(v); });
+})();

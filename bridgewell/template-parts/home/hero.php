@@ -33,7 +33,7 @@ $bw = bw_contact();
 		</div>
 
 		<div class="hero__art">
-			<video class="hero__video" autoplay muted loop playsinline preload="metadata" width="1000" height="562" poster="<?php echo esc_url( BW_URI . '/assets/img/hero-poster.webp' ); ?>" aria-hidden="true" tabindex="-1">
+			<video class="hero__video" data-vplay autoplay muted loop playsinline preload="metadata" width="720" height="404" poster="<?php echo esc_url( BW_URI . '/assets/img/hero-poster.webp' ); ?>" aria-hidden="true" tabindex="-1">
 				<source src="<?php echo esc_url( BW_URI . '/assets/img/hero.webm' ); ?>" type="video/webm">
 				<source src="<?php echo esc_url( BW_URI . '/assets/img/hero.mp4' ); ?>" type="video/mp4">
 			</video>

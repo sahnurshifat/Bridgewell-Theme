@@ -1829,12 +1829,12 @@ html.bw-loading .hero__title .w__in { animation-play-state: paused; }
 /* tools strip: logos */
 .tools__label { margin: 0 0 22px; font-family: var(--font-head); font-weight: 700; font-size: 1.25rem; color: var(--navy); }
 .tools__list { gap: 54px; align-items: center; }
-.tool { display: flex; align-items: center; gap: 12px; font-size: 1.05rem; color: #8b98ba; transition: color .25s ease; }
+.tool { display: flex; align-items: center; gap: 12px; font-size: 1.05rem; color: #66739a; transition: color .25s ease; }
 .tool__logo { flex: 0 0 auto; }
 .tool__badge { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 8px; background: currentColor; font-family: var(--font-head); font-weight: 800; font-size: .72rem; letter-spacing: -.02em; }
 .tool__badge { color: inherit; position: relative; }
 .tool__badge { background: none; border: 2px solid currentColor; }
-.tools__track:hover .tool { color: #8b98ba; }
+.tools__track:hover .tool { color: #66739a; }
 .tools__track .tool:hover { color: var(--c); }
 .tools__track .tool:hover .tool__badge { background: var(--c); border-color: var(--c); color: #fff; }
 .tool__name { font-family: var(--font-head); font-weight: 700; white-space: nowrap; }

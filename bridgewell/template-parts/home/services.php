@@ -20,7 +20,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 			<?php foreach ( bw_services() as $i => $service ) : ?>
 				<div class="acc__item acc__item--<?php echo (int) ( $i + 1 ); ?><?php echo 0 === $i ? ' is-open' : ''; ?>">
 					<h3 class="acc__head">
-						<button type="button" class="acc__btn" aria-expanded="<?php echo 0 === $i ? 'true' : 'false'; ?>" aria-controls="acc-<?php echo (int) $i; ?>">
+						<button type="button" class="acc__btn" aria-label="<?php echo esc_attr( $service['title'] ); ?>" aria-expanded="<?php echo 0 === $i ? 'true' : 'false'; ?>" aria-controls="acc-<?php echo (int) $i; ?>">
 							<span class="acc__icon"><?php echo bw_service_icon( $service['slug'] ); // phpcs:ignore WordPress.Security.EscapeOutput ?></span>
 							<span class="acc__title"><?php echo esc_html( $service['title'] ); ?></span>
 						</button>

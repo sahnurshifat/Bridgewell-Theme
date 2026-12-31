@@ -13,7 +13,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	<div class="ribbon" aria-hidden="true"><div class="ribbon__move" data-parallax><img class="ribbon__img" src="<?php echo esc_url( BW_URI . '/assets/img/ribbon.webp' ); ?>" alt="" width="1100" height="901" loading="lazy" decoding="async"></div></div>
 	<div class="container band__grid">
 		<div class="vtext">
-			<video class="vtext__video" autoplay muted loop playsinline preload="none" aria-hidden="true" tabindex="-1">
+			<video class="vtext__video" data-vplay muted loop playsinline preload="none" aria-hidden="true" tabindex="-1">
 				<source src="<?php echo esc_url( BW_URI . '/assets/img/hero.webm' ); ?>" type="video/webm">
 				<source src="<?php echo esc_url( BW_URI . '/assets/img/hero.mp4' ); ?>" type="video/mp4">
 			</video>
