@@ -1879,3 +1879,38 @@ html.bw-loading .hero__title .w__in { animation-play-state: paused; }
 .tp-pill { display: inline-flex; align-items: center; gap: 8px; margin-top: 16px; padding: 7px 14px; border: 1px solid rgba(255,255,255,.22); border-radius: 999px; font-size: .88rem; color: #dbe5ff; text-decoration: none; }
 .tp-pill:hover { border-color: #00b67a; color: #fff; text-decoration: none; }
 @media (max-width: 800px) { .trust__card { padding: 24px 22px; } .trust__rule { display: none; } .trust__btn { width: 100%; justify-content: center; text-align: center; } }
+
+/* ===== Reach: Dhaka and the clock ===== */
+.reach__head { max-width: 40rem; }
+.reach__map { position: relative; margin-top: 28px; }
+.reach__dots { display: block; width: 100%; height: auto; }
+.reach__canvas { position: relative; }
+.reach__chips { position: absolute; inset: 0; pointer-events: none; }
+.reach__svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.reach__arc { fill: none; stroke: url(#reachg); stroke-width: 2.2; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 0; opacity: .9; }
+.reach__pt { fill: #fff; stroke: var(--blue); stroke-width: 2.5; }
+.reach__home { fill: var(--blue); }
+.reach__ring { fill: rgba(29,92,255,.18); transform-box: fill-box; transform-origin: center; }
+.js-motion .reach__ring { animation: bw-ping 2.6s ease-out infinite; }
+@keyframes bw-ping { 0% { transform: scale(.6); opacity: .9; } 100% { transform: scale(3.2); opacity: 0; } }
+.js-motion .reach__map:not(.is-in) .reach__arc { stroke-dashoffset: 1; }
+.js-motion .reach__arc { transition: stroke-dashoffset 1.8s cubic-bezier(.3,.7,.2,1); transition-delay: calc(var(--i) * .28s + .2s); }
+.js-motion .reach__map:not(.is-in) .reach__pt { opacity: 0; }
+.js-motion .reach__pt { transition: opacity .4s ease calc(var(--i, 0) * .28s + 1.4s); }
+.chip { position: absolute; z-index: 1; display: inline-flex; flex-direction: column; gap: 1px; padding: 7px 12px; border-radius: 12px; background: #fff; border: 1px solid rgba(5,19,54,.08); box-shadow: 0 10px 24px -14px rgba(5,19,54,.45); font-size: .78rem; line-height: 1.25; white-space: nowrap; transform: translate(-50%, calc(-100% - 14px)); }
+.chip--l { transform: translate(-50%, calc(-100% - 14px)); }
+.chip--r { transform: translate(-50%, calc(-100% - 14px)); }
+.chip__city { font-family: var(--font-head); font-weight: 700; color: var(--navy); }
+.chip__time { color: #55627f; font-variant-numeric: tabular-nums; }
+.chip--home { background: var(--navy); border-color: var(--navy); transform: translate(-50%, 16px); }
+.chip--home .chip__city { color: #fff; }
+.chip--home .chip__time { color: #9fc0ff; }
+.reach__you { margin: 26px auto 0; max-width: 40rem; text-align: center; font-size: 1.05rem; color: var(--text); }
+.reach__you strong { color: var(--navy); }
+@media (max-width: 760px) {
+	.reach__chips { position: static; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 16px; pointer-events: auto; }
+	.chip { position: static; transform: none !important; flex-direction: row; justify-content: space-between; gap: 10px; padding: 10px 14px; font-size: .85rem; }
+	.chip--home { order: -1; grid-column: 1 / -1; }
+	.reach__you { font-size: .95rem; }
+}
+@media (prefers-reduced-motion: reduce) { .reach__ring { animation: none; } .reach__arc, .reach__pt { transition: none !important; } }

@@ -238,3 +238,32 @@
 	}, { rootMargin: '120px' });
 	vids.forEach(function (v) { io.observe(v); });
 })();
+
+/* Reach map: live city times, and how your clock compares to Dhaka. */
+(function () {
+	var chips = document.querySelectorAll('.chip__time[data-tz]');
+	var you = document.querySelector('[data-you]');
+	if (!chips.length || !window.Intl) { return; }
+	var base = you ? you.textContent.trim() : '';
+	function fmt(tz) {
+		try { return new Intl.DateTimeFormat([], { hour: 'numeric', minute: '2-digit', timeZone: tz }).format(new Date()); } catch (e) { return ''; }
+	}
+	function tick() {
+		chips.forEach(function (c) { c.textContent = fmt(c.getAttribute('data-tz')); });
+		if (!you) { return; }
+		var mine = -new Date().getTimezoneOffset();
+		var diff = (360 - mine) / 60;
+		var abs = Math.abs(diff);
+		var rel = diff === 0 ? 'the same time as you' : (abs % 1 ? abs.toFixed(1) : abs) + ' hour' + (abs === 1 ? '' : 's') + (diff > 0 ? ' ahead of you' : ' behind you');
+		var local = '';
+		try { local = new Intl.DateTimeFormat([], { hour: 'numeric', minute: '2-digit' }).format(new Date()); } catch (e) {}
+		you.innerHTML = '';
+		var a = document.createElement('span');
+		a.innerHTML = 'Where you are it is <strong></strong>. Dhaka is ' + rel + '. ';
+		a.querySelector('strong').textContent = local;
+		you.appendChild(a);
+		if (base) { you.appendChild(document.createTextNode(base)); }
+	}
+	tick();
+	setInterval(tick, 30000);
+})();
