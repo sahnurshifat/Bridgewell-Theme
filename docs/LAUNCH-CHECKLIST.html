@@ -1,0 +1,74 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Bridgewell launch checklist</title>
+<style>
+body{margin:0;background:#f3f6ff;font-family:'Segoe UI',Arial,sans-serif;color:#051336;line-height:1.5}
+main{max-width:780px;margin:0 auto;padding:32px 18px 80px}
+h1{font-size:2rem;margin:0 0 6px}p.sub{margin:0 0 22px;color:#55627f}
+.bar{position:sticky;top:0;background:#f3f6ff;padding:10px 0;z-index:2}
+.track{height:10px;background:#dbe4fb;border-radius:9px;overflow:hidden}.fill{height:100%;width:0;background:linear-gradient(90deg,#1d5cff,#00d2ff);transition:width .3s}
+.count{font-size:.9rem;color:#55627f;margin-top:4px}
+section{background:#fff;border-radius:16px;padding:20px 22px;margin:18px 0;box-shadow:0 10px 30px -22px rgba(5,19,54,.5)}
+h2{font-size:1.15rem;margin:0 0 10px}
+label{display:flex;gap:12px;align-items:flex-start;padding:9px 0;border-top:1px solid #eef2fb;cursor:pointer}
+label:first-of-type{border-top:0}
+input{margin-top:4px;width:18px;height:18px;flex:0 0 auto;accent-color:#1d5cff}
+input:checked+span{color:#8b98ba;text-decoration:line-through}
+button{margin-top:10px;background:none;border:1px solid #c3d0f3;border-radius:999px;padding:6px 14px;color:#55627f;cursor:pointer}
+</style></head><body><main>
+<h1>Bridgewell launch checklist</h1><p class="sub">Tick as you go. Your ticks are saved in this browser.</p>
+<div class="bar"><div class="track"><div class="fill" id="f"></div></div><div class="count" id="c"></div></div>
+<section><h2>1. Test on staging (before anything else)</h2>
+<label><input type="checkbox" data-i="0"><span>Upload the latest theme zip, then purge Hostinger/LiteSpeed cache and Cloudflare cache</span></label>
+<label><input type="checkbox" data-i="1"><span>All pages exist with exact slugs: get-a-quote, contact, thank-you, about, faq, privacy-policy, terms-of-service, cookie-policy, blog, panel, Home</span></label>
+<label><input type="checkbox" data-i="2"><span>Settings > Reading: Home = static page, Posts page = Blog. Settings > Permalinks: Post name</span></label>
+<label><input type="checkbox" data-i="3"><span>Submit the quote form from a second email address. Thank-you page shows, lead mail reaches hello@, a Leads entry appears</span></label>
+<label><input type="checkbox" data-i="4"><span>The thank-you email reaches that second address (check Spam). If not, add the SMTP lines to wp-config.php (BW_SMTP_HOST / PORT / USER / PASS)</span></label>
+<label><input type="checkbox" data-i="5"><span>Submit the contact form and a chat lead the same way</span></label>
+<label><input type="checkbox" data-i="6"><span>Log in at /panel/, save Site info, change the About photo, add a project with a phone screenshot, write and publish a test post, then delete the test post</span></label>
+<label><input type="checkbox" data-i="7"><span>Import the 3 starter posts (install WordPress Importer first), read them once, publish or edit</span></label>
+<label><input type="checkbox" data-i="8"><span>Open every page on your phone and on a laptop. Click every menu and footer link</span></label>
+<label><input type="checkbox" data-i="9"><span>Pricing and every /services/... page open correctly</span></label>
+</section>
+<section><h2>2. Content only you can fill in</h2>
+<label><input type="checkbox" data-i="10"><span>Panel > Chatbot answers: timelines, revisions, deposit, refund, SEO and social deliverables (blank answers hand off to you)</span></label>
+<label><input type="checkbox" data-i="11"><span>Panel > Site info: working hours, reply time, WhatsApp, email, social links</span></label>
+<label><input type="checkbox" data-i="12"><span>Read Privacy, Terms and Cookie pages once. They are not legal advice. Fix anything that does not match how you work</span></label>
+<label><input type="checkbox" data-i="13"><span>Ask 3 to 5 real clients or friends you worked with for a Trustpilot review (only real ones)</span></label>
+<label><input type="checkbox" data-i="14"><span>Update your email signature with the new logo</span></label>
+</section>
+<section><h2>3. Security and setup (guide: Bridgewell-SEO-and-security-guide.md)</h2>
+<label><input type="checkbox" data-i="15"><span>Cloudflare Turnstile widget created, keys added to wp-config.php (BW_TURNSTILE_SITE / BW_TURNSTILE_SECRET), quote form and login still work</span></label>
+<label><input type="checkbox" data-i="16"><span>Wordfence installed, 2FA on for your admin account, login limit on, admin username is not 'admin'</span></label>
+<label><input type="checkbox" data-i="17"><span>UpdraftPlus installed and a first full backup done (also turn on Hostinger automatic backups)</span></label>
+<label><input type="checkbox" data-i="18"><span>Rank Math installed: sitemap on, titles and descriptions filled for every page (table in the guide)</span></label>
+<label><input type="checkbox" data-i="19"><span>Cloudflare: SSL Full (strict), Always HTTPS, Bot Fight Mode, cache bypass for /panel/*, /wp-admin/*, /wp-login.php, /thank-you/*, /get-a-quote/*, /contact/*</span></label>
+<label><input type="checkbox" data-i="20"><span>Hostinger: PHP 8.2 or newer</span></label>
+</section>
+<section><h2>4. Launch day</h2>
+<label><input type="checkbox" data-i="21"><span>Take a full backup of the live site first</span></label>
+<label><input type="checkbox" data-i="22"><span>Upload and activate the theme on the live site (or use Hostinger 'push to live' if staging was made with their staging tool)</span></label>
+<label><input type="checkbox" data-i="23"><span>Create the same pages with the same slugs on live, set Settings > Reading and Permalinks the same, re-enter Panel > Site info, Pricing and Chatbot answers</span></label>
+<label><input type="checkbox" data-i="24"><span>Copy the wp-config.php lines (Turnstile, SMTP, later GA4) to the live wp-config.php</span></label>
+<label><input type="checkbox" data-i="25"><span>Settings > Reading: UNTICK 'Discourage search engines'</span></label>
+<label><input type="checkbox" data-i="26"><span>Purge Hostinger/LiteSpeed cache and Cloudflare cache. Check https://bridgewelldigital.com loads on HTTPS, and www goes to the same address</span></label>
+<label><input type="checkbox" data-i="27"><span>Repeat the form, email and panel tests on the LIVE site with a second email address</span></label>
+<label><input type="checkbox" data-i="28"><span>Check /robots.txt (should not block the site) and /wp-sitemap.xml or the Rank Math sitemap opens</span></label>
+<label><input type="checkbox" data-i="29"><span>Google Search Console: add the domain (DNS TXT record in Cloudflare), submit the sitemap</span></label>
+<label><input type="checkbox" data-i="30"><span>Google Analytics 4: create the property, then add define( 'BW_GA4_ID', 'G-XXXXXXXXXX' ); to wp-config.php. The cookie banner turns on by itself. Accept once and check Realtime</span></label>
+<label><input type="checkbox" data-i="31"><span>Trustpilot link and social profile links all point to the right places</span></label>
+</section>
+<section><h2>5. First week after launch</h2>
+<label><input type="checkbox" data-i="32"><span>Day 1: test one more time from mobile data (not your wifi)</span></label>
+<label><input type="checkbox" data-i="33"><span>Day 2: share on Instagram, Facebook and X. Update bios with the website link</span></label>
+<label><input type="checkbox" data-i="34"><span>Set up a free uptime monitor (UptimeRobot) for the home page</span></label>
+<label><input type="checkbox" data-i="35"><span>Day 3 to 7: check Search Console for indexing errors, Wordfence for alerts, and that lead emails still arrive</span></label>
+<label><input type="checkbox" data-i="36"><span>Publish your first real blog post from the panel</span></label>
+<label><input type="checkbox" data-i="37"><span>Once you have real Trustpilot reviews, tell Claude to add the real rating to the site</span></label>
+</section>
+<button id="r">Reset all ticks</button>
+<script>
+var K='bwLaunch',s={};try{s=JSON.parse(localStorage.getItem(K)||'{}')}catch(e){}
+var bx=[].slice.call(document.querySelectorAll('input'));
+function u(){var d=bx.filter(function(b){return b.checked}).length;document.getElementById('f').style.width=(d/bx.length*100)+'%';document.getElementById('c').textContent=d+' of '+bx.length+' done'}
+bx.forEach(function(b){b.checked=!!s[b.dataset.i];b.onchange=function(){s[b.dataset.i]=b.checked?1:0;try{localStorage.setItem(K,JSON.stringify(s))}catch(e){}u()}});
+document.getElementById('r').onclick=function(){if(confirm('Clear all ticks?')){s={};try{localStorage.removeItem(K)}catch(e){}bx.forEach(function(b){b.checked=false});u()}};u();
+</script></main></body></html>
